@@ -1,3 +1,120 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Le site de Basile</title>
-<style>body{margin:0;font:22px/1.5 system-ui,sans-serif;background:#1f7a3a;color:#fff;display:grid;place-items:center;min-height:100vh;text-align:center}</style></head>
-<body><div><h1>⚽ Le site de Basile</h1><p>En construction · test de publication du samedi 28 novembre 2026.</p></div></body></html>
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le site de Basile</title>
+<style>
+:root{--grass:#1f7a3a;--grass2:#2e9e52;--chalk:#fff;--ink:#10251a;--mute:#4a5a4e;--line:#d6e2d8;--yellow:#ffd23f;--bg:#f3f7f2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.5 "Verdana","Arial",sans-serif}
+header{background:var(--grass);color:#fff;padding:22px 40px}
+header h1{margin:0;font-size:34px}
+header p{margin:4px 0 0;font-size:20px;opacity:.95}
+main{max-width:1000px;margin:0 auto;padding:24px 40px 60px}
+.msg{background:#fff7d1;border:3px solid var(--yellow);border-radius:16px;padding:22px 26px;font-size:22px}
+.list{display:grid;gap:12px}
+.mat{display:flex;align-items:center;gap:18px;width:100%;text-align:left;background:#fff;border:3px solid var(--line);border-radius:16px;padding:18px 22px;font:inherit;color:inherit;cursor:pointer}
+.mat:hover{border-color:var(--grass2)}
+.mat .em{font-size:36px}
+.mat .nom{font-weight:700;font-size:24px}
+.mat .suj{color:var(--mute);font-size:19px}
+.mat .ok{margin-left:auto;font-size:18px;font-weight:700;color:var(--grass);white-space:nowrap}
+.back{background:none;border:0;color:var(--grass);font:700 20px Verdana,Arial,sans-serif;cursor:pointer;padding:0;margin-bottom:14px}
+h2{font-size:30px;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 20px}
+.card{background:#fff;border:3px solid var(--line);border-radius:16px;padding:20px 24px;margin-bottom:18px}
+.card h3{margin:0 0 10px;font-size:23px}
+textarea{width:100%;min-height:170px;font:22px/1.6 Verdana,Arial,sans-serif;padding:14px;border:3px solid var(--line);border-radius:12px;resize:vertical}
+textarea:focus{outline:none;border-color:var(--grass2)}
+.go{background:var(--grass);color:#fff;border:0;border-radius:12px;padding:14px 28px;font:700 22px Verdana,Arial,sans-serif;cursor:pointer;margin-top:12px}
+.go:disabled{opacity:.5;cursor:default}
+.state{font-weight:700;margin-top:10px}
+a.vid{display:inline-block;background:#e8f3ea;border:2px solid var(--grass2);border-radius:12px;padding:12px 20px;color:var(--ink);text-decoration:none;font-weight:700}
+.none{color:var(--mute)}
+iframe{display:none}
+</style>
+</head>
+<body>
+<header><h1>⚽ Le site de Basile</h1><p id="date"></p></header>
+<main id="app"></main>
+<iframe name="sink" title="envoi"></iframe>
+<script src="jours.js"></script>
+<script>
+const URL_ENVOI = "https://script.google.com/macros/s/AKfycbz9nVtCmaDN5avXr-SgQ2ooWubhc2b168WYGAssDep-M5V9yKDO25zY7Om34aszf9eL1Q/exec";
+const EMOJI = {"Espagnol":"🇪🇸","Français":"📖","Anglais":"🇬🇧","SVT":"🌱","Physique-chimie":"🔬","Maths":"📐","Histoire-géo-EMC":"🌍"};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* Le jour affiché : aujourd'hui, ou ?jour=AAAA-MM-JJ pour un aperçu */
+const q = new URLSearchParams(location.search).get("jour");
+const d = q ? new Date(q + "T12:00:00") : new Date();
+const cle = d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+const jourTxt = d.toLocaleDateString("fr-FR", {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+$("date").textContent = jourTxt.charAt(0).toUpperCase() + jourTxt.slice(1);
+
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+  set(k,v){ try { localStorage.setItem(k, v); } catch(e){} }
+};
+const envoye = m => store.get("envoye|" + cle + "|" + m) === "1";
+
+function envoyer(rows){
+  const f = document.createElement("form");
+  f.method = "POST"; f.target = "sink"; f.action = URL_ENVOI; f.enctype = "text/plain";
+  const json = JSON.stringify({rows});
+  const i = document.createElement("input");
+  i.name = json.slice(0, -3) + ',"x":"'; i.value = '"}]}';
+  f.appendChild(i); document.body.appendChild(f); f.submit(); f.remove();
+}
+
+function accueil(){
+  const liste = EMPLOI_DU_TEMPS[d.getDay()] || [];
+  const j = JOURS[cle];
+  if (!liste.length) {
+    $("app").innerHTML = `<div class="msg">😎 Pas de cours aujourd'hui.</div>`;
+    return;
+  }
+  if (!j || j.etat !== "ok") {
+    $("app").innerHTML = `<div class="msg">⏳ Les matières du jour ne sont pas encore prêtes. Reviens après 15h.</div>`;
+    return;
+  }
+  $("app").innerHTML = `<div class="list">` + liste.map(m => {
+    const s = (j.matieres[m] || {}).sujet;
+    return `<button class="mat" data-m="${esc(m)}"><span class="em">${EMOJI[m]||"📘"}</span>
+      <span><span class="nom">${esc(m)}</span><br><span class="suj">${esc(s || "Sujet du cours pas encore lu")}</span></span>
+      ${envoye(m) ? '<span class="ok">✅ J\'ai retenu</span>' : ''}</button>`;
+  }).join("") + `</div>`;
+  document.querySelectorAll(".mat").forEach(b => b.onclick = () => matiere(b.dataset.m));
+}
+
+function matiere(m){
+  const info = (JOURS[cle].matieres[m]) || {};
+  const brouillon = store.get("brouillon|" + cle + "|" + m) || "";
+  $("app").innerHTML = `
+    <button class="back" id="back">⬅️ Mes matières</button>
+    <h2>${EMOJI[m]||"📘"} ${esc(m)}</h2>
+    <p class="sub">${esc(info.sujet || "Sujet du cours pas encore lu")}</p>
+    <div class="card"><h3>🧠 Ce que j'ai retenu</h3>
+      <p class="none">J'écris de mémoire, sans regarder le cours. Quelques lignes suffisent.</p>
+      <textarea id="txt">${esc(brouillon)}</textarea>
+      <button class="go" id="go">📤 Enregistrer</button>
+      <div class="state" id="st">${envoye(m) ? "✅ Déjà enregistré aujourd'hui. Tu peux compléter et renvoyer." : ""}</div></div>
+    <div class="card"><h3>🎬 La vidéo</h3>
+      ${info.video ? `<a class="vid" href="${esc(info.video.url)}" target="_blank" rel="noopener">▶️ ${esc(info.video.titre)}</a>` : '<p class="none">Pas de vidéo pour ce cours.</p>'}</div>
+    <div class="card"><h3>✏️ Mes exercices</h3>
+      <p class="none">${(m === "Maths" || m === "Physique-chimie") ? "Bientôt ici : les exercices « À faire »." : "Pas d'exercice à faire sur le site pour cette matière."}</p></div>`;
+  $("back").onclick = accueil;
+  $("txt").oninput = e => store.set("brouillon|" + cle + "|" + m, e.target.value);
+  $("go").onclick = () => {
+    const t = $("txt").value.trim();
+    if (!t) { $("st").textContent = "✍️ Écris d'abord quelques mots."; return; }
+    envoyer([{ jour: jourTxt, type: "J'ai retenu", matiere: m, reponse: t }]);
+    store.set("envoye|" + cle + "|" + m, "1");
+    $("st").textContent = "✅ Enregistré ! Bravo.";
+  };
+}
+accueil();
+</script>
+</body>
+</html>
