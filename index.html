@@ -50,7 +50,7 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;
 /* Le jour affiché : aujourd'hui, ou ?jour=AAAA-MM-JJ pour un aperçu */
 const q = new URLSearchParams(location.search).get("jour");
 const d = q ? new Date(q + "T12:00:00") : new Date();
-const cle = d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+const CLE_JOUR = d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
 const jourTxt = d.toLocaleDateString("fr-FR", {weekday:"long", day:"numeric", month:"long", year:"numeric"});
 $("date").textContent = jourTxt.charAt(0).toUpperCase() + jourTxt.slice(1);
 
@@ -69,24 +69,31 @@ function envoyer(rows){
   f.appendChild(i); document.body.appendChild(f); f.submit(); f.remove();
 }
 
-function accueil(){
-  const liste = EMPLOI_DU_TEMPS[d.getDay()] || [];
+let cle = CLE_JOUR;
+const NOMS_J = ["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+function accueil(){ cle = CLE_JOUR; accueil2(); }
+function accueil2(){
+  const jours = Object.keys(JOURS).filter(k => k <= CLE_JOUR && JOURS[k].etat === "ok").sort().reverse().slice(0, 5);
+  const btnJour = k => { const dd = new Date(k + "T12:00:00");
+    return `<button class="mat jour" data-k="${k}"><span class="em">📅</span><span><span class="nom">${k === CLE_JOUR ? "Aujourd'hui" : NOMS_J[dd.getDay()] + " " + dd.getDate()}</span><br><span class="suj">${esc(Object.keys(JOURS[k].matieres).join(" · "))}</span></span></button>`; };
+  $("app").innerHTML = `<div class="list">
+    <a class="mat" href="appli/" style="text-decoration:none;color:inherit"><span class="em">⚽</span><span><span class="nom">M'entraîner</span><br><span class="suj">Toutes les matières, quand je veux</span></span></a>
+    <h3>📚 Mes cours</h3>` + (jours.length ? jours.map(btnJour).join("") : `<div class="msg">Pas encore de cours.</div>`) + `</div>`;
+  document.querySelectorAll(".jour").forEach(b => b.onclick = () => { cle = b.dataset.k; listeJour(); });
+}
+
+function listeJour(){
+  const dd = new Date(cle + "T12:00:00");
+  const liste = (EMPLOI_DU_TEMPS[dd.getDay()] || []).filter(m => JOURS[cle].matieres[m]);
   const j = JOURS[cle];
-  if (!liste.length) {
-    $("app").innerHTML = `<div class="msg">😎 Pas de cours aujourd'hui.</div>`;
-    return;
-  }
-  if (!j || j.etat !== "ok") {
-    $("app").innerHTML = `<div class="msg">⏳ Les matières du jour ne sont pas encore prêtes. Reviens après 15h.</div>`;
-    return;
-  }
-  $("app").innerHTML = `<div class="list">` + liste.map(m => {
+  $("app").innerHTML = `<button class="back" id="backH">⬅️ Accueil</button><h2>📅 ${cle === CLE_JOUR ? "Aujourd'hui" : NOMS_J[dd.getDay()] + " " + dd.getDate()}</h2><div class="list">` + liste.map(m => {
     const s = (j.matieres[m] || {}).sujet;
     return `<button class="mat" data-m="${esc(m)}"><span class="em">${EMOJI[m]||"📘"}</span>
       <span><span class="nom">${esc(m)}</span><br><span class="suj">${esc(s || "Sujet du cours pas encore lu")}</span></span>
       ${envoye(m) ? '<span class="ok">✅ J\'ai retenu</span>' : ''}</button>`;
   }).join("") + `</div>`;
-  document.querySelectorAll(".mat").forEach(b => b.onclick = () => matiere(b.dataset.m));
+  $("backH").onclick = accueil;
+  document.querySelectorAll(".mat[data-m]").forEach(b => b.onclick = () => matiere(b.dataset.m));
 }
 
 function matiere(m){
@@ -107,7 +114,7 @@ function matiere(m){
       ${CODE_APPLI[m] ? `<a class="vid" href="appli/?mat=${CODE_APPLI[m]}${info.seance !== undefined ? "&s=" + info.seance : ""}">⚽ M'entraîner en ${esc(m.toLowerCase())}</a>` : '<p class="none">Bientôt ici.</p>'}</div>
     <div class="card"><h3>✏️ Mes exercices</h3>
       <p class="none">${(m === "Maths" || m === "Physique-chimie") ? "Bientôt ici : les exercices « À faire »." : "Pas d'exercice à faire sur le site pour cette matière."}</p></div>`;
-  $("back").onclick = accueil;
+  $("back").onclick = listeJour;
   $("txt").oninput = e => store.set("brouillon|" + cle + "|" + m, e.target.value);
   $("go").onclick = () => {
     const t = $("txt").value.trim();
