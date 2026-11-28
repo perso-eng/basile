@@ -33,6 +33,7 @@ textarea:focus{outline:none;border-color:var(--grass2)}
 a.vid{display:inline-block;background:#e8f3ea;border:2px solid var(--grass2);border-radius:12px;padding:12px 20px;color:var(--ink);text-decoration:none;font-weight:700}
 .none{color:var(--mute)}
 iframe{display:none}
+.exo{border-top:1px solid #ddd;padding-top:8px}.exo h4{margin:6px 0}.enonce{font-size:17px;line-height:1.5}.aide{background:#eef5ff;border-radius:8px;padding:8px;margin:8px 0}.q{font-weight:bold;margin-top:14px}.case{display:block;margin:6px 0;font-size:15px}.case textarea{width:100%;font-size:17px}
 </style>
 </head>
 <body>
@@ -96,6 +97,28 @@ function listeJour(){
   document.querySelectorAll(".mat[data-m]").forEach(b => b.onclick = () => matiere(b.dataset.m));
 }
 
+
+function exoCle(x, i){ return "exo|" + cle + "|" + x.id + "|" + i; }
+function exoHtml(x){
+  let n = 0;
+  return `<div class="exo"><h4>📐 ${esc(x.titre)}</h4><div class="enonce">${x.enonce}</div>
+    ${x.aide ? `<div class="aide">${x.aide}</div>` : ""}
+    ${x.questions.map(q => `<p class="q">${esc(q.q)}</p>` + q.cases.map(c => { const i = n++;
+      return `<label class="case">${esc(c)}<textarea rows="2" data-k="${exoCle(x,i)}">${esc(store.get(exoCle(x,i)) || "")}</textarea></label>`; }).join("")).join("")}
+    <button class="go" id="go_${x.id}">📤 J'envoie mon exercice</button>
+    <div class="state" id="st_${x.id}">${store.get("envoye|" + cle + "|" + x.id) === "1" ? "✅ Déjà envoyé. Tu peux corriger et renvoyer." : ""}</div></div>`;
+}
+function exoBrancher(x, m){
+  document.querySelectorAll(`textarea[data-k^="exo|${cle}|${x.id}|"]`).forEach(t => t.oninput = () => store.set(t.dataset.k, t.value));
+  $("go_" + x.id).onclick = () => {
+    const cases = x.questions.flatMap(q => q.cases);
+    const rep = cases.map((c, i) => c + " : " + ((store.get(exoCle(x,i)) || "").trim() || "—")).join("\n");
+    if (cases.every((c, i) => !(store.get(exoCle(x,i)) || "").trim())) { $("st_" + x.id).textContent = "✍️ Écris d'abord tes réponses."; return; }
+    envoyer([{ jour: jourTxt, type: "Exercice · " + x.titre, matiere: m, reponse: rep }]);
+    store.set("envoye|" + cle + "|" + x.id, "1");
+    $("st_" + x.id).textContent = "✅ Envoyé ! Bravo.";
+  };
+}
 function matiere(m){
   const info = (JOURS[cle].matieres[m]) || {};
   const brouillon = store.get("brouillon|" + cle + "|" + m) || "";
@@ -113,7 +136,8 @@ function matiere(m){
     <div class="card"><h3>⚽ Je mémorise</h3>
       ${CODE_APPLI[m] ? `<a class="vid" href="appli/?mat=${CODE_APPLI[m]}${info.seance !== undefined ? "&s=" + info.seance : ""}">⚽ M'entraîner en ${esc(m.toLowerCase())}</a>` : '<p class="none">Bientôt ici.</p>'}</div>
     <div class="card"><h3>✏️ Mes exercices</h3>
-      <p class="none">${(m === "Maths" || m === "Physique-chimie") ? "Bientôt ici : les exercices « À faire »." : "Pas d'exercice à faire sur le site pour cette matière."}</p></div>`;
+      ${(info.exos && info.exos.length) ? info.exos.map(exoHtml).join("") : `<p class="none">${(m === "Maths" || m === "Physique-chimie") ? "Pas d'exercice « À faire » pour ce cours." : "Pas d'exercice à faire sur le site pour cette matière."}</p>`}</div>`;
+  (info.exos || []).forEach(x => exoBrancher(x, m));
   $("back").onclick = listeJour;
   $("txt").oninput = e => store.set("brouillon|" + cle + "|" + m, e.target.value);
   $("go").onclick = () => {

@@ -99,7 +99,19 @@ const JOURS = {
     "video": {
      "titre": "Multiplier et diviser les nombres rationnels",
      "url": "https://www.schoolmouv.fr/cours/additionner-soustraire-multiplier-et-diviser-les-nombres-rationnels/cours-video"
-    }
+    },
+    "exos": [{
+     "id": "m76",
+     "titre": "Exercice 76 · livre p. 201",
+     "enonce": "On considère les trois figures suivantes.<ul><li>Figure 1 : un carré de côté 5 cm.</li><li>Figure 2 : un rectangle de longueur 8 cm et de largeur 4 cm.</li><li>Figure 3 : un disque de rayon 6 cm.</li></ul>",
+     "aide": "Au tableau, la prof a écrit :<br>Aire (carré) = côté × côté<br>Aire (rectangle) = longueur × largeur<br>Aire (disque) = π × rayon²",
+     "questions": [
+      {"q": "1. Pour chacune de ces figures, calculer les nouvelles dimensions après un agrandissement de rapport 1,3.",
+       "cases": ["Figure 1 · nouveau côté", "Figure 2 · nouvelle longueur", "Figure 2 · nouvelle largeur", "Figure 3 · nouveau rayon"]},
+      {"q": "2. Calculer de deux façons différentes l'aire de la nouvelle figure après un agrandissement de rapport 1,3 (arrondir au dixième près si nécessaire).",
+       "cases": ["Figure 1 · 1re façon", "Figure 1 · 2e façon", "Figure 2 · 1re façon", "Figure 2 · 2e façon", "Figure 3 · 1re façon", "Figure 3 · 2e façon"]}
+     ]
+    }]
    },
    "Français": {
     "sujet": "Grammaire · la voix passive et le complément d'agent",
