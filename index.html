@@ -40,7 +40,7 @@ iframe{display:none}
 <header><h1>⚽ Le site de Basile</h1><p id="date"></p></header>
 <main id="app"></main>
 <iframe name="sink" title="envoi"></iframe>
-<script src="jours.js"></script>
+<script>document.write('<script src="jours.js?t=' + Date.now() + '"><\/script>')</script>
 <script>
 const URL_ENVOI = "https://script.google.com/macros/s/AKfycbz9nVtCmaDN5avXr-SgQ2ooWubhc2b168WYGAssDep-M5V9yKDO25zY7Om34aszf9eL1Q/exec";
 const CODE_APPLI = {"Anglais":"en","Espagnol":"es","Français":"fr","Maths":"ma","Physique-chimie":"pc"};
