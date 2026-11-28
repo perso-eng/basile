@@ -102,7 +102,7 @@ const JOURS = {
     },
     "exos": [{
      "id": "m76",
-     "titre": "Exercice 76 · livre p. 201",
+     "titre": "Exercice 76 · chapitre 10",
      "enonce": "On considère les trois figures suivantes.<ul><li>Figure 1 : un carré de côté 5 cm.</li><li>Figure 2 : un rectangle de longueur 8 cm et de largeur 4 cm.</li><li>Figure 3 : un disque de rayon 6 cm.</li></ul>",
      "aide": "Au tableau, la prof a écrit :<br>Aire (carré) = côté × côté<br>Aire (rectangle) = longueur × largeur<br>Aire (disque) = π × rayon²",
      "questions": [
