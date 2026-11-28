@@ -102,7 +102,7 @@ const JOURS = {
     }
    },
    "Français": {
-    "sujet": "Grammaire · la voix passive",
+    "sujet": "Grammaire · la voix passive et le complément d'agent",
     "video": {
      "titre": "Voix active et passive (le cours)",
      "url": "https://www.schoolmouv.fr/cours/voix-active-et-passive/"
