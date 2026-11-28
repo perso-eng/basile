@@ -50,7 +50,8 @@ const JOURS = {
     "seance": 5
    },
    "Espagnol": {
-    "sujet": "Unidad 2 · conjuguer ser et estar"
+    "sujet": "Unidad 2 · conjuguer ser et estar",
+    "video": {"titre": "Ser et estar (leçon écrite)", "url": "https://www.schoolmouv.fr/grammaire-espagnol/ser-et-estar/lecon"}
    },
    "Maths": {
     "sujet": "Chapitre 10 · Proportionnalité + correction du DS n° 1",
