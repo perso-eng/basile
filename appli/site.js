@@ -41,7 +41,7 @@ maEnd = function(){
 const _siteFaEnd = faEnd;
 faEnd = function(){
   try { const S = FLS().steps[faS], bad = faQ.filter(x => x.again), tot = faQ.length - bad.length;
-    siteResultat("Français", "Match · " + FLS().title.toLowerCase() + " · " + (S.rev ? "révision" : S.title), tot - bad.length, tot, bad.map(x => sitePlain(x.w.q))); } catch(e){}
+    siteResultat("Français", "Match · " + FLS().title.toLowerCase() + " · " + (S.rev ? "révision" : S.title), tot - bad.length, tot, bad.map(x => sitePlain(String(x.w.q).replace(/<b>(.+?)<\/b>/, "[$1]")))); } catch(e){}
   return _siteFaEnd.apply(this, arguments);
 };
 /* Physique-chimie · spécial DS */
