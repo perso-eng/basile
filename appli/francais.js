@@ -111,7 +111,7 @@ function faHome(){
   const block = L => { const R = FR_LESSONS[L], K = faCntGet(R.store);
     return `<div class="pcsub" style="margin-top:4px"><b>${R.title}</b></div><div class="pcrows">` + R.steps.map((S, i) => `<button type="button" class="pcrow" data-fa="${L}:${i}"><span class="pcst">${K.m[i] ? "✅" : "▶️"}</span>
       <span class="pct">${(i+1) + ". " + S.title}</span><span class="pcn">${S.rev ? "" : (K.l[i] ? "📘✅ · " : "📘 · ")}${maPl(K.m[i] || 0, "match")}</span></button>`).join("") + `</div>`; };
-  $("game").innerHTML = `<div class="setup pc"><h2>🇫🇷 FRANÇAIS</h2>${block("pro")}${block("adv")}
+  $("game").innerHTML = `<div class="setup pc"><h2>🇫🇷 FRANÇAIS</h2>${block("pas")}${block("pro")}${block("adv")}
       <button class="dir" type="button" id="faback">↩️ Changer de matière</button></div>`;
   document.querySelectorAll("[data-fa]").forEach(b => b.onclick = () => { const [L, i] = b.dataset.fa.split(":"); faL = L; faSeance(+i); });
   $("faback").onclick = setup;
@@ -178,3 +178,64 @@ function faBilan(lines){
   });
 }
 
+
+/* ===== FRANÇAIS · Grammaire « La voix passive et le complément d'agent » (livre p. 270-271, cours EF Grammaire du vendredi 27 novembre 2026) =====
+   Phrases du livre (leçon, ex. 1, 2, 3, 4, 9) et du cours de la prof (ex. 3 et 4 au tableau). Aucune phrase inventée.
+   Tests du livre (« Ne pas confondre ») : voix passive → on peut la mettre à la voix active ; être attributif → on peut mettre un autre verbe attributif ;
+   passé composé → on peut mettre le verbe au présent. */
+const FV_O1 = ["voix active","voix passive"];
+const FV_O2 = ["complément d'agent","complément circonstanciel"];
+const FV_O3 = ["voix passive","verbe être attributif","passé composé"];
+const FV_R1 = "Le <b>sujet</b> d'un verbe à la <b>voix active</b> devient <b>complément d'agent</b> à la <b>voix passive</b>. Voix passive = auxiliaire <b>être</b> + participe passé.";
+const FV_R2 = "À la voix passive, c'est le <b>complément d'agent qui fait l'action</b>. On peut reformuler à la voix active : le complément d'agent devient sujet.";
+const FV_ITEMS = [
+ [0, "Angela fascinait le jeune homme.", 0, "Angela fait l'action et elle est le sujet, donc voix active.", "livre ex. 1"],
+ [0, "Le jeune homme était fasciné par Angela.", 1, "<u>était fasciné</u> = être + participe passé. Voix active · Angela fascinait le jeune homme.", "livre ex. 1"],
+ [0, "Les spectateurs encouragent les joueurs.", 0, "Les spectateurs font l'action et sont le sujet, donc voix active.", "leçon"],
+ [0, "Les joueurs sont encouragés par les spectateurs.", 1, "<u>sont encouragés</u> = être + participe passé. Voix active · Les spectateurs encouragent les joueurs.", "leçon"],
+ [0, "Le chat chasse les souris.", 0, "Le chat fait l'action et il est le sujet, donc voix active.", "cours"],
+ [0, "Les souris sont chassées par le chat.", 1, "Voix active · Le chat chasse les souris.", "cours"],
+ [0, "Le jardinier tond le gazon.", 0, "Le jardinier fait l'action et il est le sujet, donc voix active.", "cours"],
+ [0, "Le gazon est tondu par le jardinier.", 1, "Voix active · Le jardinier tond le gazon.", "cours"],
+ [0, "La prof de français corrige les copies des 4e.", 0, "La prof fait l'action et elle est le sujet, donc voix active.", "cours"],
+ [0, "Les copies des 4e sont corrigées par la prof de français.", 1, "Voix active · La prof de français corrige les copies des 4e.", "cours"],
+ [0, "Arthur avait gagné ce lot par hasard.", 0, "Arthur fait l'action et il est le sujet, donc voix active.", "livre ex. 2"],
+ [0, "Le car fut bloqué par la neige pendant plusieurs heures.", 1, "Voix active · La neige bloqua le car.", "livre ex. 2"],
+ [0, "L'équipe a été acclamée pendant dix minutes.", 1, "Pas de complément d'agent exprimé. Voix active · On a acclamé l'équipe pendant dix minutes.", "leçon"],
+ [1, "La joueuse est avertie <b>par l'arbitre</b>.", 0, "Voix active · L'arbitre avertit la joueuse. Le complément d'agent devient sujet.", "leçon"],
+ [1, "La joueuse est avertie <b>par trois fois</b>.", 1, "On ne peut pas dire « Trois fois avertit la joueuse ». C'est un complément circonstanciel.", "leçon"],
+ [1, "Isabelle est appréciée <b>de ses coéquipières</b>.", 0, "Le complément d'agent est parfois introduit par <b>de</b>. Voix active · Ses coéquipières apprécient Isabelle.", "leçon"],
+ [1, "Le parc d'attractions fut construit <b>par la suite</b>.", 1, "<b>par la suite</b> dit quand : complément circonstanciel de temps.", "livre ex. 3"],
+ [1, "Le projet a été réalisé <b>par un groupe d'ingénieurs inventifs</b>.", 0, "Voix active · Un groupe d'ingénieurs inventifs a réalisé le projet.", "livre ex. 3"],
+ [1, "Les alpinistes ont été surpris <b>par une avalanche</b>.", 0, "Voix active · Une avalanche a surpris les alpinistes.", "livre ex. 3"],
+ [1, "Le car scolaire s'arrêta <b>par nécessité</b>.", 1, "<b>par nécessité</b> dit pourquoi : complément circonstanciel de cause.", "livre ex. 3"],
+ [1, "Le petit garçon fut saisi <b>d'une soudaine inquiétude</b>.", 0, "Voix active · Une soudaine inquiétude saisit le petit garçon.", "livre ex. 3"],
+ [1, "<b>Par moments</b>, il est rongé par l'envie de partir.", 1, "<b>Par moments</b> dit quand : complément circonstanciel de temps.", "livre ex. 3"],
+ [1, "Par moments, il est rongé <b>par l'envie de partir</b>.", 0, "Voix active · Par moments, l'envie de partir le ronge.", "livre ex. 3"],
+ [1, "La pièce était éclairée <b>d'une vive clarté</b>.", 0, "Voix active · Une vive clarté éclairait la pièce.", "livre ex. 4"],
+ [1, "Cet enfant est aimé <b>de tous</b>.", 0, "Voix active · Tous aiment cet enfant.", "livre ex. 4"],
+ [1, "Camille s'est couchée <b>de bonne heure</b>.", 1, "<b>de bonne heure</b> dit quand : complément circonstanciel de temps.", "livre ex. 4"],
+ [2, "La joueuse est acclamée.", 0, "On peut la mettre à la voix active · On acclame la joueuse.", "leçon"],
+ [2, "La joueuse est heureuse.", 1, "On peut mettre un autre verbe attributif · Elle semble heureuse.", "leçon"],
+ [2, "La joueuse est tombée.", 2, "On peut mettre le verbe au présent · La joueuse tombe.", "leçon"],
+ [2, "Le lustre est arrivé intact par miracle.", 2, "On peut mettre le verbe au présent · Le lustre arrive intact.", "livre ex. 9"],
+ [2, "Le lustre est nettoyé chaque mois par mon oncle.", 0, "On peut la mettre à la voix active · Mon oncle nettoie le lustre chaque mois.", "livre ex. 9"],
+ [2, "La clef est rouillée par endroits.", 1, "On peut mettre un autre verbe attributif · La clef semble rouillée.", "livre ex. 9"],
+ [2, "L'homme était traqué sans relâche par la police.", 0, "On peut la mettre à la voix active · La police traquait l'homme sans relâche.", "livre ex. 9"],
+ [2, "Cette clef a été trouvée par terre.", 0, "On peut la mettre à la voix active · On a trouvé cette clef par terre.", "livre ex. 9"]
+].map(([s, q, a, why, src]) => ({s, q, a, why, src}));
+const FV_STEPS = [
+ {title:"Voix active ou voix passive ?", ask:"La phrase est à la …", opts:FV_O1,
+  lecon:`<div class="manot">${FV_R1}</div>
+   <table class="matab"><tr><td>Voix active</td><td>Les spectateurs <b>encouragent</b> les joueurs.</td></tr><tr><td>Voix passive</td><td>Les joueurs <b>sont encouragés</b> <u>par les spectateurs</u>.</td></tr></table>`},
+ {title:"Complément d'agent ou pas ?", ask:"Le groupe en rouge est un …", opts:FV_O2,
+  lecon:`<div class="manot">${FV_R2}</div>
+   <div class="manot">Le complément d'agent est souvent introduit par <b>par</b>, parfois par <b>de</b>. · <i>Isabelle est appréciée <u>de ses coéquipières</u>.</i></div>
+   <div class="manot"><b>Ne pas confondre</b><br>Complément d'agent · <i>La joueuse est avertie <u>par l'arbitre</u>.</i> → L'arbitre avertit la joueuse.<br>Complément circonstanciel · <i>La joueuse est avertie <u>par trois fois</u>.</i></div>`},
+ {title:"Ne pas confondre", ask:"La phrase est …", opts:FV_O3,
+  lecon:`<table class="matab"><tr><td><b>Voix passive</b></td><td><i>La joueuse est acclamée.</i><br>→ On peut la mettre à la voix active · <i>On acclame la joueuse.</i></td></tr>
+   <tr><td><b>Verbe être attributif</b></td><td><i>La joueuse est heureuse.</i><br>→ On peut mettre un autre verbe attributif · <i>Elle semble heureuse.</i></td></tr>
+   <tr><td><b>Passé composé</b></td><td><i>La joueuse est tombée.</i><br>→ On peut mettre le verbe au présent · <i>La joueuse tombe.</i></td></tr></table>`},
+ {title:"Révision", rev:true}
+];
+FR_LESSONS.pas = {title:"La voix passive et le complément d'agent", store:"fvCnt", items:FV_ITEMS, steps:FV_STEPS, bil:"FRANÇAIS · LA VOIX PASSIVE"};
