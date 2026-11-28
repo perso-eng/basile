@@ -42,6 +42,7 @@ iframe{display:none}
 <script src="jours.js"></script>
 <script>
 const URL_ENVOI = "https://script.google.com/macros/s/AKfycbz9nVtCmaDN5avXr-SgQ2ooWubhc2b168WYGAssDep-M5V9yKDO25zY7Om34aszf9eL1Q/exec";
+const CODE_APPLI = {"Anglais":"en","Espagnol":"es","Français":"fr","Maths":"ma","Physique-chimie":"pc"};
 const EMOJI = {"Espagnol":"🇪🇸","Français":"📖","Anglais":"🇬🇧","SVT":"🌱","Physique-chimie":"🔬","Maths":"📐","Histoire-géo-EMC":"🌍"};
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -102,6 +103,8 @@ function matiere(m){
       <div class="state" id="st">${envoye(m) ? "✅ Déjà enregistré aujourd'hui. Tu peux compléter et renvoyer." : ""}</div></div>
     <div class="card"><h3>🎬 La vidéo</h3>
       ${info.video ? `<a class="vid" href="${esc(info.video.url)}" target="_blank" rel="noopener">▶️ ${esc(info.video.titre)}</a>` : '<p class="none">Pas de vidéo pour ce cours.</p>'}</div>
+    <div class="card"><h3>⚽ Je mémorise</h3>
+      ${CODE_APPLI[m] ? `<a class="vid" href="appli/?mat=${CODE_APPLI[m]}${info.seance !== undefined ? "&s=" + info.seance : ""}">⚽ M'entraîner en ${esc(m.toLowerCase())}</a>` : '<p class="none">Bientôt ici.</p>'}</div>
     <div class="card"><h3>✏️ Mes exercices</h3>
       <p class="none">${(m === "Maths" || m === "Physique-chimie") ? "Bientôt ici : les exercices « À faire »." : "Pas d'exercice à faire sur le site pour cette matière."}</p></div>`;
   $("back").onclick = accueil;

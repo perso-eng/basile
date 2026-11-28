@@ -1,0 +1,82 @@
+/* ===== Le site de Basile (samedi 28 novembre 2026) =====
+   1) Les résultats partent en ligne dans le Google Sheets de Margaux à la fin de chaque match ou entraînement.
+   2) clever / smart retiré du suivi (Basile les connaît ; une seule traduction suffit).
+   3) Ouverture directe d'une matière depuis le site : ?mat=en | es | fr | ma | pc  (et &s=N pour une séance de maths ou une étape de physique-chimie). */
+const URL_ENVOI = "https://script.google.com/macros/s/AKfycbz9nVtCmaDN5avXr-SgQ2ooWubhc2b168WYGAssDep-M5V9yKDO25zY7Om34aszf9eL1Q/exec";
+const MAT_NOM = {en:"Anglais", es:"Espagnol", fr:"Français", ma:"Maths", pc:"Physique-chimie"};
+function siteJour(){ const s = new Date().toLocaleDateString("fr-FR", {weekday:"long", day:"numeric", month:"long", year:"numeric"}); return s; }
+function siteEnvoyer(rows){
+  try {
+    let f = document.getElementById("sinkSite");
+    if (!f) { f = document.createElement("iframe"); f.name = "sinkSite"; f.id = "sinkSite"; f.style.display = "none"; document.body.appendChild(f); }
+    const fo = document.createElement("form"); fo.method = "POST"; fo.target = "sinkSite"; fo.action = URL_ENVOI; fo.enctype = "text/plain";
+    const json = JSON.stringify({rows}), i = document.createElement("input");
+    i.name = json.slice(0, -3) + ',"x":"'; i.value = '"}]}';
+    fo.appendChild(i); document.body.appendChild(fo); fo.submit(); fo.remove();
+  } catch(e){}
+}
+function siteResultat(matiere, quoi, ok, tot, rates){
+  const txt = quoi + " · " + ok + " sur " + tot + " du premier coup" + (rates && rates.length ? " · ratés : " + [...new Set(rates)].slice(0, 8).join(" ; ") : " · aucun raté");
+  siteEnvoyer([{jour: siteJour(), type: "Entraînement", matiere, reponse: txt}]);
+}
+const sitePlain = h => String(h).replace(/<sub>(\d+)<\/sub>/g, "$1").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+
+/* Matchs des thèmes (anglais, espagnol, physique-chimie) */
+const _siteFinish = finish;
+finish = function(){
+  try {
+    const C = CATS[cat], m = C.pc ? "Physique-chimie" : C.lang === "es" ? "Espagnol" : "Anglais";
+    siteResultat(m, "Match · " + sitePlain(C.label), mFirst.ok, mFirst.tot, missed.map(w => sitePlain(nice(cat, itemKey(w)))));
+  } catch(e){}
+  return _siteFinish.apply(this, arguments);
+};
+/* Maths */
+const _siteMaEnd = maEnd;
+maEnd = function(){
+  try { const S = MA_STEPS[maS];
+    siteResultat("Maths", "Match · " + (S.rev ? "révision" : "séance " + (maS + 1) + " · " + S.title), maFirst.ok, maFirst.tot, maQ.filter(q => q.retry).map(q => sitePlain(q.lbl || String(q.n)))); } catch(e){}
+  return _siteMaEnd.apply(this, arguments);
+};
+/* Français */
+const _siteFaEnd = faEnd;
+faEnd = function(){
+  try { const S = FLS().steps[faS], bad = faQ.filter(x => x.again), tot = faQ.length - bad.length;
+    siteResultat("Français", "Match · " + FLS().title.toLowerCase() + " · " + (S.rev ? "révision" : S.title), tot - bad.length, tot, bad.map(x => sitePlain(x.w.q))); } catch(e){}
+  return _siteFaEnd.apply(this, arguments);
+};
+/* Physique-chimie · spécial DS */
+const _siteDsEnd = dsEnd;
+dsEnd = function(){
+  try { const bad = dsQ.filter(x => x.again), tot = dsQ.length - bad.length;
+    siteResultat("Physique-chimie", "Match · spécial DS", tot - bad.length, tot, bad.map(x => sitePlain(x.w.ask + " " + x.w.a))); } catch(e){}
+  return _siteDsEnd.apply(this, arguments);
+};
+/* Physique-chimie · entraînement (cartes) terminé */
+const _sitePcCntAdd = pcCntAdd;
+pcCntAdd = function(kind, st){
+  if (kind === "t") try { siteEnvoyer([{jour: siteJour(), type: "Entraînement", matiere: "Physique-chimie", reponse: "Cartes · étape " + (st + 1) + " · " + PC_STEPS[Math.min(st, PC_STEPS.length - 1)].title + " · terminées"}]); } catch(e){}
+  return _sitePcCntAdd.apply(this, arguments);
+};
+
+/* clever / smart : retiré du suivi (une seule fois) */
+(function(){ try {
+  if (localStorage.getItem("mig28") ) return;
+  const o = JSON.parse(localStorage.getItem("suivi") || "{}");
+  if (o.items && o.items.vocab) { delete o.items.vocab["clever / smart"]; localStorage.setItem("suivi", JSON.stringify(o)); }
+  const S = JSON.parse(localStorage.getItem("srs") || "{}");
+  Object.keys(S).forEach(k => { if (k.startsWith("vocab|clever / smart|")) S[k] = {b:4, due: today() + 14, last: today()}; });
+  localStorage.setItem("srs", JSON.stringify(S));
+  localStorage.setItem("mig28", "1");
+} catch(e){} })();
+
+/* Ouverture directe d'une matière */
+function siteOuvrir(){
+  const q = new URLSearchParams(location.search), m = q.get("mat"), s = q.get("s");
+  if (!m || !SUBJECTS[m]) return false;
+  subject = m;
+  try { unlockVoice(); unlockBeep(); } catch(e){}
+  if (m === "ma") { if (s !== null && MA_STEPS[+s]) maSeance(+s); else maHome(); return true; }
+  if (m === "pc") { if (s !== null && PC_STEPS[+s]) { pcSel = +s; pcVideo(+s); } else pcHome(); return true; }
+  if (m === "fr") { faHome(); return true; }
+  pickTheme(); newMatch(); return true;
+}

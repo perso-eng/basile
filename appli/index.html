@@ -1,0 +1,1103 @@
+<!doctype html><html><head><meta charset=utf8>
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=56e91937-ac83-43a7-a390-0aac441457e4
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. --><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Tirs au but</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* Layout : un terrain vert, le but en haut, le mot à traduire au centre, 3 gros choix en bas */
+:root{
+  --pitch:#1f6b3a; --pitch2:#22773f; --chalk:#f4f8f2; --ink:#10251a;
+  --gold:#ffd23f; --save:#ff8a5b; --panel:#0f3d22;
+  --display:"Anton", Impact, "Arial Narrow", sans-serif;
+  --body:"Atkinson Hyperlegible", Verdana, Arial, sans-serif;
+  color-scheme:dark;
+}
+html,body{height:100%}
+body{margin:0;background:repeating-linear-gradient(180deg,var(--pitch) 0 70px,var(--pitch2) 70px 140px);color:var(--chalk);font-family:var(--body);font-size:18px}
+.wrap{max-width:640px;margin:0 auto;min-height:100%;box-sizing:border-box;padding-block:14px 24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:14px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+h1{font-family:var(--display);font-weight:400;font-size:30px;letter-spacing:1px;margin:0;line-height:1}
+h1 small{display:block;font-family:var(--body);font-size:13px;letter-spacing:.5px;opacity:.85;margin-top:4px}
+.dir{background:var(--panel);border:2px solid var(--chalk);color:var(--chalk);border-radius:999px;padding:8px 14px;font:700 15px var(--body);cursor:pointer}
+.track{display:flex;gap:6px}
+.track span{flex:1;height:10px;border-radius:5px;background:rgba(244,248,242,.25)}
+.track span.done{background:var(--gold)}
+.track span.now{background:var(--chalk)}
+.scene{position:relative;height:190px}
+.scene svg{width:100%;height:100%;display:block}
+#ball{transition:transform .55s cubic-bezier(.3,.7,.3,1)}
+#keeper{transition:transform .4s ease-out}
+.banner{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) scale(.6);font-family:var(--display);font-size:56px;letter-spacing:2px;opacity:0;pointer-events:none;transition:all .3s;text-shadow:0 3px 0 rgba(0,0,0,.35);white-space:nowrap}
+.banner.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.card{background:var(--chalk);color:var(--ink);border-radius:18px;padding:18px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}
+.ask{font-size:15px;color:#3b5a47}
+.word{font-family:var(--display);font-size:44px;line-height:1.1;letter-spacing:.5px;word-break:break-word}
+.say{border:none;background:var(--pitch);color:var(--chalk);border-radius:999px;padding:6px 14px;font:700 15px var(--body);cursor:pointer}
+.choices{display:flex;flex-direction:column;gap:14px}
+.choice{background:var(--panel);color:var(--chalk);border:3px solid var(--chalk);border-radius:16px;padding:16px 12px;font:700 22px var(--body);cursor:pointer;min-height:64px}
+.choice:hover{background:#155a30}
+.choice.good{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.choice.miss{opacity:.45}
+button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+.fix{background:var(--panel);border:2px dashed var(--save);border-radius:14px;padding:12px;text-align:center;font-size:19px}
+.fix b{color:var(--gold)}
+.next{background:var(--gold);color:var(--ink);border:none;border-radius:16px;padding:16px;font:400 26px var(--display);letter-spacing:1px;cursor:pointer}
+.end{background:var(--chalk);color:var(--ink);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px;text-align:center}
+.end h2{font-family:var(--display);font-weight:400;font-size:40px;margin:0}
+.end ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px;text-align:left}
+.end li{background:#e6efe3;border-radius:10px;padding:8px 12px}
+.kit{fill:var(--kit,#ff8a5b)}
+.stats{margin:0;text-align:center;font-size:15px;color:#3b5a47}
+.setup{background:var(--chalk);color:var(--ink);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.setup h2{font-family:var(--display);font-weight:400;font-size:30px;margin:0;text-align:center}
+.setup label{font-weight:700}
+.swatches{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.sw{width:54px;height:54px;border-radius:50%;border:4px solid transparent;cursor:pointer;box-shadow:0 0 0 2px var(--ink)}
+.sw.on{border-color:var(--ink);box-shadow:0 0 0 3px var(--gold)}
+#kname{font:700 22px var(--body);padding:12px;border-radius:12px;border:3px solid var(--ink);width:100%;box-sizing:border-box;color:var(--ink);background:#fff}
+.keeper-name{text-align:center;font-family:var(--display);font-size:18px;letter-spacing:1px;margin-top:-8px}
+.menu{background:var(--chalk);color:var(--ink);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.menu h2{font-family:var(--display);font-weight:400;font-size:30px;margin:0;text-align:center}
+.menu .lbl{font-weight:700}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:12px 8px;font:700 18px var(--body);cursor:pointer;display:flex;flex-direction:column;gap:2px;align-items:center}
+.opt small{font-weight:400;font-size:14px;color:#3b5a47}
+.opt.on{background:var(--gold);border-color:var(--ink);box-shadow:0 0 0 3px var(--pitch)}
+.write{display:flex;flex-direction:column;gap:12px}
+.field{display:flex;align-items:center;background:#fff;border:3px solid var(--chalk);border-radius:14px;padding:0 12px;min-height:64px}
+.pre{font:700 26px var(--body);color:#d4343f;white-space:pre}
+.field input{flex:1;min-width:0;border:none;outline:none;background:transparent;font:700 26px var(--body);color:var(--ink);padding:12px 0}
+.field:focus-within{box-shadow:0 0 0 4px var(--gold)}
+.lang{font-size:15px;color:var(--chalk);font-weight:700}
+.forms{background:var(--chalk);color:var(--ink);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px;text-align:center}
+.forms .fam{font-size:14px;color:#3b5a47}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.fgrid div{background:#e6efe3;border-radius:10px;padding:6px 4px;font-weight:700;font-size:20px;min-width:0;overflow-wrap:anywhere}
+.fgrid small{display:block;font-weight:400;font-size:12px;color:#3b5a47}
+.almost{font-size:16px}
+.sent{font-size:23px;font-weight:700;line-height:1.35}
+.choice.sentc{font-size:19px;line-height:1.3}
+/* Écran de correction : une seule carte, la bonne réponse en gros */
+#game{display:flex;flex-direction:column;gap:18px}
+.choices{gap:18px}
+.wrap{padding-bottom:96px}
+.result{background:var(--chalk);color:var(--ink);border-radius:18px;padding:20px 16px;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
+.rtag{font:400 22px var(--display);letter-spacing:1px;padding:6px 16px;border-radius:999px;background:var(--gold);color:var(--ink)}
+.rtag.no{background:var(--save)}
+.rnote{font-size:17px;color:#3b5a47}
+.rmain{font:400 42px/1.15 var(--display);letter-spacing:.5px;word-break:break-word}
+.rsent{font:700 24px/1.4 var(--body)}
+.rsub{font-size:21px;color:#3b5a47}
+.rrule{font-size:16px;line-height:1.45;color:#3b5a47;border-top:2px solid #d8e4d4;padding-top:12px;width:100%}
+.result .fgrid{width:100%}
+/* Mise en page compacte : tout tient sur un écran de téléphone sans faire défiler */
+.wrap{gap:8px;padding-block:8px 64px}
+h1{font-size:24px} h1 small{font-size:12px;margin-top:2px}
+.scene{height:118px}
+.banner{font-size:42px}
+.keeper-name{font-size:15px;margin-top:-6px}
+#game{gap:12px}
+.card{padding:12px 14px;gap:4px}
+.ask{font-size:14px}
+.word{font-size:36px}
+.say{padding:4px 12px;font-size:14px}
+.choices{gap:12px}
+.choice{padding:10px 12px;min-height:52px;font-size:20px}
+.choice.sentc{font-size:17px}
+.sent{font-size:20px}
+.write{gap:8px}
+.lang{font-size:14px}
+.field{min-height:50px}
+.pre,.field input{font-size:22px}
+.field input{padding:8px 0}
+.next{padding:12px;font-size:24px}
+.result{padding:14px;gap:8px}
+.rtag{font-size:19px;padding:4px 14px}
+.rnote{font-size:15px}
+.rmain{font-size:34px}
+.rsent{font-size:20px;line-height:1.35}
+.rsub{font-size:18px}
+.rrule{font-size:14px;padding-top:8px}
+.fgrid div{font-size:18px;padding:4px}
+.setup{padding:14px;gap:10px} .setup h2{font-size:26px}
+.sw{width:44px;height:44px}
+.end{padding:16px;gap:10px} .end h2{font-size:34px}
+.setup{gap:7px;padding:12px 14px} .setup h2{font-size:22px} .swatches{gap:8px} .sw{width:40px;height:40px}
+#kname,#knum{padding:8px!important;font-size:20px!important}
+.field{min-height:46px} .write .lang{margin-top:2px}
+.rrule{font-size:13px}
+.setup .sw{width:34px;height:34px;border-width:3px} .setup .swatches{gap:6px;flex-wrap:nowrap}
+#vfT,#vfF{min-height:72px;font-size:24px}
+/* Physique-chimie : étapes, vidéo, cartes */
+.setup.pc{gap:8px}
+.pcsub{text-align:center;font-size:14px;color:#3b5a47}
+.pcsub a{color:#10251a;font-weight:700}
+.pcrows{display:flex;flex-direction:column;gap:6px}
+.pcrow{display:flex;align-items:center;gap:8px;background:#fff;color:var(--ink);border:2px solid #c9d8c4;border-radius:12px;padding:8px 10px;font:700 16px var(--body);text-align:left;cursor:pointer}
+.pcrow.now{border-color:var(--ink);background:#fff7d1}
+.pcrow:disabled{opacity:.5;cursor:default}
+.pcrow .pct{flex:1}
+.pcrow .pcn{font-weight:400;font-size:13px;color:#3b5a47}
+.pcbtns{display:flex;gap:8px}
+.manot{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:8px 10px;font:15px/1.45 var(--body);color:var(--ink)}
+.maprl{display:grid;grid-template-columns:repeat(9,1fr);gap:3px;margin-top:6px}
+.maprl span{text-align:center;font-weight:700;border:2px solid #e23b4a;border-radius:50%;padding:3px 0;font-size:13px}
+.matab{width:100%;border-collapse:collapse;margin-top:6px;font-size:14px}
+.matab td{border:1px solid #c9d8c4;padding:4px 6px;vertical-align:top}
+.matab td:first-child{white-space:nowrap;border-right:3px solid var(--ink)}
+.setup.pc .mastep{color:var(--ink);background:#fff;border-color:var(--ink);font-size:17px;text-align:left}
+.macons{background:#fff7d1;border:2px solid var(--ink);border-radius:12px;padding:8px 10px;font:16px/1.35 var(--body);color:var(--ink);text-align:center}
+.macons.ok{background:#dff5e3}
+.mamsg{text-align:center;font:700 14px var(--body);color:#1f6b3a;min-height:18px}
+.mamsg.no{color:#b3261e}
+.magrid{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+.mac{aspect-ratio:1;padding:0;border:1px solid #c9d8c4;border-radius:6px;background:#fff;color:var(--ink);font:700 13px var(--body);cursor:pointer}
+.mac.bar{background:#d9d9d9;color:#8a8a8a;text-decoration:line-through;text-decoration-thickness:2px}
+.mac.cir{border:3px solid #e23b4a;border-radius:50%;background:#fff7d1}
+.pcinfo{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:8px 10px;font:14px/1.4 var(--body);color:var(--ink);display:flex;flex-direction:column;gap:4px}
+.pcbar{height:12px;border-radius:6px;background:#e4ece1;overflow:hidden}
+.pcbar span{display:block;height:100%;background:#2fae5a;border-radius:6px}
+.pcbtns .dir{flex:1;color:var(--ink);background:#fff;border-color:var(--ink)}
+.pcbtns .dir:disabled{opacity:.4}
+.setup.pc > .dir{color:var(--ink);background:#fff;border-color:var(--ink)}
+.pcvid{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.pcvid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.flip{min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:16px;color:var(--ink);cursor:pointer;text-align:center}
+.flip.on{background:#fff7d1}
+.flip .ff{font:400 30px/1.15 var(--display);letter-spacing:.5px}
+.flip .fb{font:400 19px/1.45 var(--body)}
+.flip .fh{font-size:26px}
+sub{font-size:.62em;line-height:0}
+.subjs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.setup.pc .next{font-size:21px;padding:10px}
+.pcrow{padding:6px 10px}
+.dsbtn{background:#d4343f!important;color:#fff!important}
+@media (prefers-reduced-motion:reduce){#ball,#keeper,.banner{transition:none}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>TIRS AU BUT<small id="sub">Anglais · vocabulaire et verbes</small></h1>
+    <button class="dir" id="dir" type="button">🇬🇧 → 🇫🇷</button>
+  </header>
+  <div class="track" id="track"></div>
+
+  <div class="scene" aria-hidden="true">
+    <svg viewBox="0 0 400 190">
+      <rect x="0" y="0" width="400" height="190" fill="transparent"/>
+      <!-- filet -->
+      <g stroke="rgba(244,248,242,.35)" stroke-width="1">
+        <path d="M70 20 V120 M95 20 V120 M120 20 V120 M145 20 V120 M170 20 V120 M195 20 V120 M220 20 V120 M245 20 V120 M270 20 V120 M295 20 V120 M320 20 V120"/>
+        <path d="M60 40 H340 M60 60 H340 M60 80 H340 M60 100 H340"/>
+      </g>
+      <!-- cage -->
+      <path d="M60 122 V18 H340 V122" fill="none" stroke="#f4f8f2" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M20 122 H380" stroke="#f4f8f2" stroke-width="3"/>
+      <!-- gardien -->
+      <g id="keeper">
+        <!-- jambes, chaussettes, crampons -->
+        <rect x="189" y="98" width="9" height="12" fill="#f2c9a0"/>
+        <rect x="202" y="98" width="9" height="12" fill="#f2c9a0"/>
+        <rect class="kit" x="188" y="106" width="11" height="12" rx="2"/>
+        <rect class="kit" x="201" y="106" width="11" height="12" rx="2"/>
+        <rect x="185" y="117" width="15" height="5" rx="2" fill="#10251a"/>
+        <rect x="200" y="117" width="15" height="5" rx="2" fill="#10251a"/>
+        <!-- short -->
+        <path d="M184 88 H216 L214 102 H202 L200 97 L198 102 H186 Z" fill="#10251a"/>
+        <!-- bras -->
+        <path class="kit" d="M184 64 L160 52 L156 60 L182 76 Z"/>
+        <path class="kit" d="M216 64 L240 52 L244 60 L218 76 Z"/>
+        <!-- maillot -->
+        <path class="kit" d="M182 62 Q200 56 218 62 L218 90 H182 Z"/>
+        <path d="M193 61 Q200 66 207 61" fill="none" stroke="#10251a" stroke-width="2"/>
+        <text x="200" y="84" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="16" fill="#f4f8f2" stroke="#10251a" stroke-width=".8" id="kitnum">1</text>
+        <!-- gants -->
+        <ellipse cx="155" cy="53" rx="8" ry="9" fill="#f4f8f2" stroke="#10251a" stroke-width="2"/>
+        <ellipse cx="245" cy="53" rx="8" ry="9" fill="#f4f8f2" stroke="#10251a" stroke-width="2"/>
+        <!-- tête -->
+        <rect x="196" y="52" width="8" height="7" fill="#e3b88d"/>
+        <circle cx="200" cy="44" r="11" fill="#f2c9a0"/>
+        <path d="M189 42 Q190 31 200 31 Q211 31 211 42 Q206 37 200 38 Q193 37 189 42 Z" fill="#5a3a22"/>
+        <circle cx="196" cy="45" r="1.4" fill="#10251a"/>
+        <circle cx="204" cy="45" r="1.4" fill="#10251a"/>
+        <path d="M196 49 Q200 52 204 49" fill="none" stroke="#10251a" stroke-width="1.4"/>
+      </g>
+      <!-- point de penalty -->
+      <circle cx="200" cy="172" r="3" fill="#f4f8f2"/>
+      <!-- ballon -->
+      <g id="ball">
+        <circle cx="200" cy="164" r="13" fill="#fff" stroke="#10251a" stroke-width="2"/>
+        <path d="M200 156 l6 4 -2 7 h-8 l-2 -7z" fill="#10251a"/>
+      </g>
+    </svg>
+    <div class="banner" id="banner">BUT !</div>
+  </div>
+  <div class="keeper-name" id="kshow"></div>
+
+  <main id="game"></main>
+</div>
+
+<script>
+/* ===== LE JEU (moteur commun à toutes les matières) =====
+   Les mots, phrases et séances de chaque matière sont dans anglais.js, espagnol.js, maths.js, francais.js, physique.js. */
+const CATS = {};
+const WRITE_N = 15;
+
+/* ===== Compteur ===== */
+function getStats(){ try { return JSON.parse(localStorage.getItem("stats") || "{}"); } catch(e){ return {}; } }
+function addMatch(){
+  const s = getStats(); s.n = (s.n || 0) + 1; s.last = new Date().toISOString();
+  try { localStorage.setItem("stats", JSON.stringify(s)); } catch(e){}
+}
+function statsLine(){
+  const s = getStats();
+  if (!s.n) return `<p class="stats">📊 Aucun match terminé pour l'instant sur cet appareil.</p>`;
+  const d = new Date(s.last).toLocaleDateString("fr-FR", {weekday:"long", day:"numeric", month:"long"});
+  return `<p class="stats">📊 <b>${s.n} match${s.n>1?"s":""} joué${s.n>1?"s":""}</b> sur cet appareil · dernier : ${d}</p>`;
+}
+
+/* ===== Gardien ===== */
+const KITS = [["#ff8a5b","Orange"],["#ffd23f","Jaune"],["#e23b4a","Rouge"],["#2f6fe0","Bleu"],["#8e44d6","Violet"],["#111111","Noir"],["#ff5fb0","Rose"],["#19c3b1","Turquoise"]];
+let kit = "#ff8a5b", kname = "Le gardien", knum = "1", cat = "vocab", mode = "choose";
+try { const s = JSON.parse(localStorage.getItem("gardien") || "{}"); if (s.kit) kit = s.kit; if (s.name) kname = s.name; if (s.num) knum = s.num; } catch(e){}
+/* Le thème du jour est choisi par la répétition espacée (voir « Répétition espacée » plus bas).
+   Pour un même thème, le sens et la façon de jouer suivent PER_THEME, un cran à chaque match joué. */
+const THEMES = ["vocab","verbs","phrases","t4","t5","t6","t7","t8","t9","t10","t11","t12","t13","t14","t15","t16","t17","t17b"];
+const PER_THEME = {
+  vocab:   [["choose",false],["choose",true],["write",false],["write",true]],
+  verbs:   [["write",true],["write",false],["choose",true],["choose",false]],
+  phrases: [["write",true],["write",false]],
+  t4:  [["choose",true],["choose",false],["write",true],["write",false]],
+  t5:  [["choose",true],["choose",false],["write",true],["write",false]],
+  t6:  [["choose",true],["choose",false],["write",true],["choose",false]],
+  t7:  [["write",true],["choose",false]],
+  t8:  [["write",true],["choose",false]],
+  t9:  [["choose",false],["choose",true],["write",false],["write",true]],
+  t10: [["write",true],["choose",false]],
+  t11: [["write",true],["choose",false]],
+  t12: [["choose",false],["choose",true],["write",false],["write",true]],
+  t13: [["choose",false],["choose",true],["write",false],["write",true]],
+  t14: [["choose",false],["choose",true],["write",false],["write",true]],
+  t15: [["choose",false],["choose",true],["write",false],["write",true]],
+  t16: [["choose",false],["choose",true],["write",false],["write",true]],
+  t17: [["choose",true]],
+  t17b: [["write",true]],
+  es1: [["choose",false],["choose",true],["write",false],["write",true]],
+  es2: [["choose",false],["choose",true],["write",false]],
+  /* 18 novembre : ser/estar se joue seulement en « je choisis » (SER ou ESTAR).
+     Le mode « j'écris » demandait le verbe conjugué (estamos, estoy…), jamais montré dans l'appli. */
+  es3: [["choose",true]],
+  es4: [["choose",true],["write",true]],
+  es5: [["why",true]]
+};
+let toEnAll = false;
+
+const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const $ = id => document.getElementById(id);
+const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+/* ===== Thèmes 4 à 10 (chapitre 1) =====
+   Dans chaque phrase, la partie entre [ ] est celle que Basile écrit ou qui change entre les 3 choix. */
+const G = (fr, en, alts, rule, extra) => Object.assign({gap:true, fr, en, alts, rule}, extra || {});
+
+const SUBJECTS = {
+  en: {label:"🇬🇧 ANGLAIS", themes:["vocab","verbs","phrases","t4","t5","t6","t7","t8","t9","t10","t11","t12","t13","t14","t15","t16","t17","t17b"]},
+  es: {label:"🇪🇸 ESPAGNOL", themes:["es1","es2","es3","es4","es5","es6","es7","es8","es9"]},
+  fr: {label:"🇫🇷 FRANÇAIS", themes:[]}
+};
+function enPool(){ const n = playsGet()._enn || 0; return n % 4 === 3 ? SUBJECTS.en.themes.filter(c => !EN_NOW.includes(c)) : EN_NOW; }
+/* Langue de la matière en cours (textes, drapeau, voix, articles acceptés) */
+let curLang = "en";
+const LANGS = {en:{name:"anglais", flag:"🇬🇧", voice:/^en[-_]GB/i, voice2:/^en[-_]/i, code:"en-GB"},
+               es:{name:"espagnol", flag:"🇪🇸", voice:/^es[-_]ES/i, voice2:/^es[-_]/i, code:"es-ES"}};
+const LN = () => (LANGS[curLang] || LANGS.en).name, FL = () => (LANGS[curLang] || LANGS.en).flag;
+let subject = "en";
+
+/* ===== Phrases à trou (thèmes 4 à 8 et 10) ===== */
+const full = s => s.replace(/[\[\]]/g, "");
+const gapOf = s => (s.match(/\[(.+?)\]/) || [0, ""])[1];
+const boldGap = s => esc(s).replace(/\[(.+?)\]/, '<b style="color:#d4343f">$1</b>');
+const blankGap = (s, inner, id) => esc(s).replace(/\[(.+?)\]/, `<span ${id ? `id="${id}"` : ""} style="display:inline-block;min-width:4em;border-bottom:3px solid var(--ink);color:#d4343f">${inner}</span>`);
+
+/* ===== AIDE EN 3 NIVEAUX (demandé par Margaux le 17 novembre 2026) =====
+   Thèmes à phrase à trou : ser/estar, gusta/gustan, there was/were, should/must, if/when, will + verbe.
+   🟢 Niveau 1 : la règle simple + l'indice (le mot qui donne la réponse).  🟡 Niveau 2 : la règle seule.  🔴 Niveau 3 : seul.
+   On passe au niveau suivant après 2 matchs de suite avec au moins 80 % de bonnes réponses du premier coup (12 sur 15). */
+const HELP_RULE = {
+  es3: "📍 <b>Où c'est</b> · ⏱️ <b>en ce moment</b> → <b>ESTAR</b><br>🧩 <b>Ce que c'est</b> · 🌍 <b>d'où ça vient</b> → <b>SER</b>",
+  es4: "<b>1 chose</b> ou <b>une action</b> → <b>gusta</b><br><b>plusieurs choses</b> → <b>gustan</b>",
+  t7:  "<b>1 seule chose</b> → <b>there was</b><br><b>plusieurs</b> → <b>there were</b>",
+  t10: "<b>devrait</b> = should · <b>ne devrait pas</b> = shouldn't<br><b>doit</b> = must · <b>ne doit pas</b> = mustn't",
+  t17: "<b>si</b> = <b>if</b> · <b>quand</b> = <b>when</b>",
+  t17b:"<b>will</b> + le verbe, sans <b>to</b> : I will <b>buy</b>"
+};
+const HELP_CATS = [...Object.keys(HELP_RULE), "es5"];
+const HLV = ["", "🟢 Niveau 1 · avec aide", "🟡 Niveau 2 · un peu d'aide", "🔴 Niveau 3 · seul"];
+function hlpGet(){ try { return JSON.parse(localStorage.getItem("hlp") || "{}"); } catch(e){ return {}; } }
+function hlpSet(o){ try { localStorage.setItem("hlp", JSON.stringify(o)); } catch(e){} }
+const hlpLvl = c => (hlpGet()[c] || {}).l || 1;
+const afterGap = s => (s.split("]")[1] || "").replace(/^[\s,]+/, "").replace(/[.?!]+$/, "");
+function clueOf(c, w){
+  if (c === "es4") { const n = afterGap(w.en); return [n, /^cocinar/.test(n) ? "une action" : /^(los|las) /.test(n) ? "plusieurs choses" : "1 chose"]; }
+  if (c === "es3") { const r = WHY_IDX[ES3.indexOf(w)], t = afterGap(w.en);
+    if (r === 2) return [(t.match(/en la \S+/) || [t])[0], "📍 où c'est"];
+    if (r === 3) return ["ahora", "⏱️ en ce moment"];
+    if (r === 1) return [t, "🌍 d'où ça vient"];
+    return [t, "🧩 ce que c'est, qui c'est"]; }
+  if (c === "t7") { if (/self/.test(gapOf(w.en))) { const f = (w.fr.match(/(elle|lui)-même/) || [""])[0]; return [f, f === "elle-même" ? "herself" : "himself"]; }
+    const t = afterGap(w.en), n = t.split(" ").slice(0, /^a lot/.test(t) ? 4 : /^a new /.test(t) ? 3 : 2).join(" "); return [n, /^(a|an|one) /.test(n) && !/^a lot/.test(n) ? "1 seule chose" : "plusieurs"]; }
+  if (c === "t10") { const m = gapOf(w.fr); return [m, /^ne/.test(m) ? (/devr/.test(m) ? "conseil de ne pas le faire" : "interdiction") : /devr/.test(m) ? "conseil" : "obligation"]; }
+  if (c === "t17") { const f = /^Quand/.test(w.fr) ? "Quand" : "Si"; return [f, f === "Si" ? "if" : "when"]; }
+  return null;
+}
+function addHelp(w){
+  if (!HELP_RULE[cat]) return;
+  const L = hlpLvl(cat), card = $("game").querySelector(".card"); if (!card || L >= 3) return;
+  const cl = L === 1 ? clueOf(cat, w) : null;
+  card.insertAdjacentHTML("beforeend", `<div style="margin-top:6px;width:100%;border-top:2px dashed #c9d8c4;padding-top:6px;font-size:16px;line-height:1.4;color:#10251a">
+    ${HELP_RULE[cat]}${cl && cl[0] ? `<div style="margin-top:6px">🔎 <u><b>${esc(cl[0])}</b></u> = <b>${cl[1]}</b></div>` : ""}</div>`);
+}
+let mFirst = {ok:0, tot:0};
+function hlpEnd(){
+  if (!HELP_CATS.includes(cat)) return "";
+  const o = hlpGet(), h = o[cat] = o[cat] || {l:1, s:0}, before = h.l;
+  const good = mFirst.tot >= 10 && mFirst.ok >= Math.ceil(mFirst.tot * .8);
+  if (h.l < 3) { h.s = good ? (h.s || 0) + 1 : 0; if (h.s >= 2) { h.l++; h.s = 0; } }
+  hlpSet(o);
+  if (h.l > before) return `<div class="rtag">🎉 ${h.l === 3 ? "Niveau 3 : tu vas jouer seul !" : "Niveau 2 : un peu moins d'aide !"}</div>`;
+  if (h.l >= 3) return `<p class="stats">${HLV[3]}</p>`;
+  return `<p class="stats">${HLV[h.l]} · ${good ? "✅ match réussi · encore 1 pour passer au niveau suivant" : "2 matchs de suite à au moins 12 sur 15 pour passer au niveau suivant"}</p>`;
+}
+function hlpBilan(lines){
+  const o = hlpGet(), ks = HELP_CATS.filter(c => o[c]); if (!ks.length) return;
+  lines.push("", "• AIDE EN 3 NIVEAUX (phrases à trou)");
+  ks.forEach(c => lines.push("   " + CATS[c].label + " · " + HLV[o[c].l || 1]));
+}
+
+function askGap(){
+  const item = queue[pos], w = item.w, toEn = item.toEn, C = CATS[cat];
+  const say = () => speak(full(w.en));
+  const P2 = w.pick2 || C.pick2;
+  if (mode === "choose" && P2) {
+    $("game").innerHTML = `
+      <div class="card">
+        <div class="ask">${P2.join(" ou ")} ?</div>
+        <div class="sent">${blankGap(w.en, "", "")}</div>
+        <div class="ask" style="margin-top:4px">${esc(full(w.fr))}</div>
+      </div>
+      <div class="choices" style="flex-direction:row">${P2.map((o,i)=>`<button class="choice" id="p${i}" type="button" style="flex:1;min-height:72px;font-size:24px">${o}</button>`).join("")}</div>`;
+    addHelp(w);
+    P2.forEach((o,i) => $("p"+i).onclick = () => {
+      if (locked) return; locked = true;
+      const ok = o === w.pick; rec(w, ok ? "ok" : "no");
+      animate(ok, P2.length > 2 ? [-110,0,110][i] : i ? 110 : -110);
+      gapAfter(item, ok ? "ok" : "no", ok ? "" : NOTE_NO);
+    });
+    return;
+  }
+  if (mode === "choose") {
+    const answer = toEn ? full(w.en) : full(w.fr);
+    const opts = shuffle([answer, ...w.alts.map(a => toEn ? full(a[0]) : full(a[1]))]);
+    $("game").innerHTML = `
+      <div class="card">
+        <div class="ask">${toEn ? "Choisis la bonne traduction en " + LN() : "Que veut dire cette phrase ?"}</div>
+        <div class="sent">${esc(toEn ? full(w.fr) : full(w.en))}</div>
+        ${toEn ? "" : `<button class="say" id="say" type="button">🔊 Écouter</button>`}
+      </div>
+      <div class="choices">${opts.map((o,i)=>`<button class="choice sentc" id="c${i}" type="button">${esc(o)}</button>`).join("")}</div>`;
+    addHelp(w);
+    if (!toEn) { $("say").onclick = say; setTimeout(say, 150); }
+    opts.forEach((o,i) => $("c"+i).onclick = () => {
+      if (locked) return; locked = true;
+      const good = opts.indexOf(answer);
+      document.querySelectorAll(".choice").forEach((b,k)=> b.classList.add(k===good ? "good" : "miss"));
+      const ok = o === answer; rec(w, ok ? "ok" : "no");
+      animate(ok, [-110,0,110][i]);
+      gapAfter(item, ok ? "ok" : "no", ok ? "" : NOTE_NO);
+    });
+    return;
+  }
+  const labels = toEn && C.labels;
+  const target = toEn ? gapOf(w.en) : gapOf(w.fr);
+  const pre = toEn && !labels ? target.slice(0, C.hint || 0) : "";
+  const baseTxt = w.base ? ` <i style="font-size:.8em;color:#3b5a47">(${w.base})</i>` : "";
+  const tSent = toEn ? w.en : w.fr;
+  $("game").innerHTML = `
+    <div class="card">
+      <div class="ask">${labels ? "Remets les mots dans l'ordre" : toEn ? "Complète la phrase en " + LN() : "Complète la phrase en français"}</div>
+      <div class="sent">${esc(toEn ? full(w.fr) : full(w.en))}</div>
+      ${toEn ? "" : `<button class="say" id="say" type="button">🔊 Écouter</button>`}
+      <div style="font-size:20px;line-height:1.5;margin-top:6px">${blankGap(tSent, esc(pre), labels ? "built" : "") + baseTxt}</div>
+    </div>`;
+  addHelp(w);
+  if (!toEn) { $("say").onclick = say; setTimeout(say, 150); }
+  const form = document.createElement("form"); form.className = "write"; form.id = "wf"; form.autocomplete = "off";
+  let tokens = [];
+  if (labels) {
+    const parts = target.split(" ");
+    let order = shuffle(parts.map((_,k)=>k));
+    for (let n = 0; n < 10 && parts.length > 1 && order.every((v,k)=>v===k); n++) order = shuffle(order);
+    form.innerHTML = `
+      <div class="lang">🇬🇧 Touche les mots dans le bon ordre :</div>
+      <div class="choices" id="tok" style="flex-direction:row;flex-wrap:wrap;justify-content:center">${order.map(k=>`<button class="choice" type="button" data-k="${k}" style="min-width:30%">${esc(parts[k])}</button>`).join("")}</div>
+      <button class="dir" type="button" id="erase" style="color:var(--chalk)">↩️ Recommencer</button>
+      <button class="next" type="submit" id="fire">VALIDER</button>`;
+  } else {
+    form.innerHTML = `
+      <div class="lang">${toEn ? FL() + " Le mot qui manque :" : "🇫🇷 Le morceau qui manque :"}</div>
+      <label class="field" for="ans0"><span class="pre">${esc(pre)}</span><input id="ans0" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Ta réponse"></label>
+      <button class="next" type="submit" id="fire">VALIDER</button>`;
+  }
+  $("game").append(form);
+  const inp = $("ans0");
+  if (labels) {
+    const draw = () => { $("built").textContent = tokens.join(" ") || " "; };
+    form.querySelectorAll("#tok button").forEach(b => b.onclick = () => {
+      if (locked || b.disabled) return;
+      tokens.push(b.textContent); b.disabled = true; b.style.opacity = ".35"; draw();
+    });
+    $("erase").onclick = () => { if (locked) return; tokens = []; form.querySelectorAll("#tok button").forEach(b => { b.disabled = false; b.style.opacity = ""; }); draw(); };
+  }
+  form.onsubmit = e => {
+    e.preventDefault(); if (locked) return;
+    let res;
+    if (labels) {
+      if (!tokens.length) res = "dunno";
+      else res = tokens.join(" ") === target ? "ok" : "no";
+    } else res = judgeGap(cat, w, toEn, inp.value);
+    rec(w, res); if (res === "dunno") res = "no";
+    locked = true; if (inp) inp.disabled = true; $("fire").hidden = true; if (labels) $("erase").hidden = true;
+    animate(res !== "no", [-110,0,110][Math.floor(Math.random()*3)]);
+    gapAfter(item, res === "no" ? "no" : "ok", res === "no" ? NOTE_NO : res === "almost" ? NOTE_ALMOST : "");
+  };
+  if (inp) setTimeout(() => { try { inp.focus({preventScroll:true}); } catch(e){} }, 50);
+}
+/* Correction d'une phrase à trou tapée (séparée de l'écran pour pouvoir la tester) */
+function judgeGap(c, w, toEn, typedRaw){
+  const C = CATS[c], target = toEn ? gapOf(w.en) : gapOf(w.fr);
+  const accepts = [target, ...((toEn ? w.accEn : w.accFr) || [])];
+  const pre = toEn && !C.labels ? target.slice(0, C.hint || 0) : "";
+  const typed = String(typedRaw).trim();
+  if (!typed) return "dunno";
+  const tries = pre ? [pre + typed, typed] : [typed];
+  const rank = {ok:2, almost:1, no:0}, near = themeWords(c, toEn);
+  return tries.flatMap(t => accepts.map(a => check(t, a, toEn, near))).sort((a,b) => rank[b]-rank[a])[0];
+}
+
+function gapAfter(item, state, note){
+  const w = item.w;
+  if (state !== "ok") requeue(item);
+  const main = item.toEn ? boldGap(w.en) : boldGap(w.fr), sub = item.toEn ? esc(full(w.fr)) : esc(full(w.en));
+  result(state, note, main, sub, "", w.rule, true);
+  speak(full(w.en));
+}
+
+let enToFr = true, queue = [], pos = 0, total = 0, missed = [], locked = false;
+
+function applyKit(){
+  document.documentElement.style.setProperty("--kit", kit);
+  $("kitnum").textContent = knum;
+  $("kshow").textContent = "🧤 " + kname.toUpperCase();
+}
+function setup(){
+  locked = true; $("dir").hidden = true; $("track").innerHTML = ""; resetScene();
+  $("sub").textContent = "Anglais · Espagnol · Français · Physique-chimie";
+  $("game").innerHTML = `
+    <div class="setup">
+      <h2>CRÉE TON GARDIEN</h2>
+      <label>1. Choisis la couleur du maillot</label>
+      <div class="swatches">${KITS.map((k,i)=>`<button type="button" class="sw${k[0]===kit?' on':''}" id="sw${i}" style="background:${k[0]}" aria-label="${k[1]}"></button>`).join("")}</div>
+      <label for="kname">2. Donne-lui un nom</label>
+      <input id="kname" maxlength="14" autocomplete="off" value="${kname === "Le gardien" ? "" : esc(kname)}" placeholder="Le gardien">
+      <label for="knum">3. Choisis son numéro</label>
+      <input id="knum" maxlength="2" inputmode="numeric" autocomplete="off" value="${knum}" style="font:700 22px var(--body);padding:12px;border-radius:12px;border:3px solid var(--ink);width:90px;color:var(--ink);background:#fff">
+      <label>4. Choisis ta matière : coup d'envoi !</label>
+      <div class="subjs">${Object.entries(SUBJECTS).map(([k,v]) => `<button class="next" type="button" data-subj="${k}" style="font-size:15px;padding:7px 2px;letter-spacing:.5px">${v.label}</button>`).join("")}</div>
+      ${statsLine()}
+      <p class="stats" style="font-size:12px;opacity:.7">Version du 28 novembre 2026 · site de Basile</p>
+    </div>`;
+  KITS.forEach((k,i)=> $("sw"+i).onclick = () => {
+    kit = k[0]; applyKit();
+    document.querySelectorAll(".sw").forEach(b=>b.classList.remove("on")); $("sw"+i).classList.add("on");
+  });
+  $("kname").oninput = e => { kname = e.target.value.trim() || "Le gardien"; applyKit(); };
+  $("knum").oninput = e => { knum = e.target.value.replace(/\D/g,"") || "1"; applyKit(); };
+  document.querySelectorAll("[data-subj]").forEach(b => b.onclick = () => {
+    subject = b.dataset.subj;
+    unlockVoice(); unlockBeep();
+    try { localStorage.setItem("gardien", JSON.stringify({kit, name:kname, num:knum})); } catch(e){}
+    if (subject === "pc") return pcHome();
+    if (subject === "ma") return maHome();
+    if (subject === "fr") return faHome();
+    pickTheme(); newMatch();
+  });
+}
+
+/* ===== Son ===== */
+/* Voix anglaise du téléphone.
+   iPhone / iPad : la voix ne marche qu'après un premier toucher ; on la « débloque » au COUP D'ENVOI. */
+let enVoice = null;
+function pickVoice(){
+  try {
+    const vs = speechSynthesis.getVoices() || [];
+    const L = LANGS[curLang] || LANGS.en;
+    enVoice = vs.find(v => L.voice.test(v.lang)) || vs.find(v => L.voice2.test(v.lang)) || null;
+  } catch(e){}
+}
+try { if (window.speechSynthesis) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; } } catch(e){}
+function unlockVoice(){
+  try {
+    if (!window.speechSynthesis) return;
+    const u = new SpeechSynthesisUtterance(" "); u.volume = 0; u.lang = "en-GB";
+    speechSynthesis.speak(u);
+  } catch(e){}
+}
+function speak(text){
+  try{
+    if(!window.speechSynthesis) return;
+    if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
+    if (!enVoice) pickVoice();
+    const u = new SpeechSynthesisUtterance(String(text).replace(/\//g,","));
+    u.lang = enVoice ? enVoice.lang : (LANGS[curLang] || LANGS.en).code; if (enVoice) u.voice = enVoice;
+    u.rate = .85; u.volume = 1;
+    setTimeout(() => { try { speechSynthesis.resume(); speechSynthesis.speak(u); } catch(e){} }, 60);
+  }catch(e){}
+}
+const sayItem = w => speak(w.forms ? w.forms.join(", ") : w.en);
+
+/* ===== Vérification des réponses tapées ===== */
+const clean = t => String(t).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase()
+  .replace(/['’`_.!?¡¿-]/g," ").replace(/\s+/g," ").trim();
+function variants(answer, isEn){
+  let v = answer.split(/\s*\/\s*|\s*,\s*/).map(x => x.replace(/\s*\(.*?\)\s*/g," ").trim()).filter(Boolean);
+  v = v.map(clean);
+  v = v.concat(v.map(x => isEn ? x.replace(/^(a|an|the|el|la|los|las|un|una) /,"") : x.replace(/^(un|une|le|la|les|l) /,"")));
+  const out = new Set(v);
+  v.forEach(x => {
+    if (isEn && x.startsWith("to ")) out.add(x.slice(3));
+    if (isEn && !x.startsWith("to ")) out.add("to " + x);
+    if (!isEn) {
+      const fem = m => m.replace(/eux$/,"euse").replace(/eur$/,"euse").replace(/x$/,"se").replace(/f$/,"ve").replace(/([^e])$/,"$1e");
+      out.add(fem(x)); out.add(x.replace(/^(\S+)/, (m) => fem(m)));
+      out.add(x + "e"); if (/l$/.test(x)) out.add(x + "le"); if (/en$/.test(x)) out.add(x + "ne");
+    }
+  });
+  return [...out];
+}
+function dist(a,b){ const m=a.length,n=b.length; const d=Array.from({length:m+1},(_,i)=>[i,...Array(n).fill(0)]); for(let j=1;j<=n;j++)d[0][j]=j;
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1)); return d[m][n]; }
+/* Règle du 18 novembre 2026 : une faute de frappe compte comme un but, SAUF si elle donne une autre forme
+   qui existe dans le thème (gusta ↔ gustan, mi ↔ mis, mes ↔ ses). Là, c'est la notion travaillée : réponse fausse.
+   Les articles (le / la, el / la, a / the…) ne sont pas concernés. */
+const ARTS = new Set(["a","an","the","to","el","la","los","las","un","una","le","les","l","une","de","d"]);
+const NEAR = {};
+function themeWords(c, isEn){
+  const k = c + (isEn ? "|t" : "|s"); if (NEAR[k]) return NEAR[k];
+  const s = new Set(), add = x => clean(full(String(x))).split(" ").forEach(y => { if (y && !ARTS.has(y)) s.add(y); });
+  ((CATS[c] || {}).list || []).forEach(w => {
+    const src = isEn ? w.en : w.fr; if (typeof src === "string") add(src);
+    (w.alts || []).forEach(a => add(isEn ? a[0] : a[1]));
+    if (isEn) (w.pick2 || []).forEach(add);
+  });
+  ((CATS[c] || {}).pick2 || []).forEach(add);
+  return NEAR[k] = s;
+}
+function swapsForm(t, v, near){
+  if (!near) return false;
+  const a = t.split(" "), b = v.split(" ");
+  if (a.length !== b.length) return near.has(t);
+  const d = a.map((x, i) => x !== b[i] ? i : -1).filter(i => i >= 0);
+  return d.length === 1 && near.has(a[d[0]]);
+}
+function check(typed, answer, isEn, near){
+  const t = clean(typed), vs = variants(answer, isEn);
+  if (vs.includes(t)) return "ok";
+  if (t.length >= 5 && vs.some(v => dist(t, v) === 1 && !swapsForm(t, v, near))) return "almost";
+  return "no";
+}
+function hintFor(en){ const m = en.match(curLang === "es" ? /^(el |la |los |las )/ : /^(to |a |an |the )/); return m ? en.slice(0, m[0].length + 2) : en.slice(0, 2); }
+
+/* ===== Match ===== */
+function newMatch(){
+  try { logSeance(false); } catch(e){}
+  const list = CATS[cat].list;
+  if (cat === "phrases") mode = "write";
+  if (CATS[cat].vf) { mode = "vf"; toEnAll = false; }
+  if (CATS[cat].pc) { mode = "pc"; toEnAll = false; pcStepAtStart = pcStep(); }
+  curLang = CATS[cat].lang || "en"; pickVoice();
+  $("sub").textContent = CATS[cat].sub + (HELP_CATS.includes(cat) ? " · " + HLV[hlpLvl(cat)].split(" · ")[0] : "");
+  mFirst = {ok:0, tot:0};
+  const pickd = pickItems(cat, toEnAll);
+  queue = pickd.map(w => ({w, toEn: toEnAll}));
+  graded = new Set(); countPlay(cat);
+  $("dir").hidden = true;
+  pos = 0; total = queue.length; missed = []; doneThisMatch = new Set();
+  drawTrack(); ask();
+}
+
+function drawTrack(){
+  $("track").innerHTML = `<span style="position:relative;overflow:hidden"><span class="done" style="position:absolute;inset:0 auto 0 0;width:${total?Math.round(100*pos/total):0}%;border-radius:5px"></span></span>`;
+}
+function resetScene(){
+  $("ball").style.transform = ""; $("keeper").style.transform = "";
+  $("banner").className = "banner";
+}
+function askVF(){
+  const item = queue[pos], w = item.w;
+  $("game").innerHTML = `
+    <div class="card">
+      <div class="ask">Vrai ou faux ?</div>
+      <div class="sent">${w.fr}</div>
+    </div>
+    <div class="choices" style="flex-direction:row">
+      <button class="choice" id="vfT" type="button" style="flex:1">VRAI</button>
+      <button class="choice" id="vfF" type="button" style="flex:1">FAUX</button>
+    </div>`;
+  const go = pick => {
+    if (locked) return; locked = true;
+    const ok = pick === w.v; rec(w, ok ? "ok" : "no");
+    animate(ok, pick ? -110 : 110);
+    if (!ok) requeue(item);
+    result(ok ? "ok" : "no", ok ? "" : NOTE_NO, w.v ? "VRAI" : "FAUX", "À retenir : " + w.keep, "", w.ex, false);
+  };
+  $("vfT").onclick = () => go(true); $("vfF").onclick = () => go(false);
+}
+function ask(){ locked = false; resetScene(); drawTrack(); CATS[cat].why ? askWhy() : CATS[cat].pc ? askPC() : CATS[cat].vf ? askVF() : cat === "phrases" ? askPhrase() : CATS[cat].gap ? askGap() : mode === "write" ? askWrite() : askChoose(); }
+
+function askChoose(){
+  const {w, toEn} = queue[pos], list = CATS[cat].list;
+  const label = x => toEn ? show(x) : x.fr;
+  const near = x => { const a = String(w.num), b = String(x.num); return (a.length === b.length ? 1 : 0) + [...a].filter(d => b.includes(d)).length; };
+  const pool = w.num ? shuffle(list.filter(x => x !== w)).sort((x, y) => near(y) - near(x)).slice(0, 5) : list.filter(x => x !== w);
+  const others = shuffle(pool).slice(0, 2).map(label);
+  const answer = label(w), opts = shuffle([answer, ...others]);
+  $("game").innerHTML = `
+    <div class="card">
+      <div class="ask">${toEn ? (w.num ? "Comment dit-on ce nombre en " + LN() + " ?" : "Comment dit-on en " + LN() + " ?") : (w.num ? "Quel est ce nombre ?" : "Que veut dire ce mot ?")}</div>
+      <div class="word">${toEn ? w.fr : show(w)}</div>
+      ${toEn ? `` : `<button class="say" id="say" type="button">🔊 Écouter</button>`}
+    </div>
+    <div class="choices">${opts.map((o,i)=>`<button class="choice" id="c${i}" type="button">${o}</button>`).join("")}</div>`;
+  if (!toEn) { $("say").onclick = () => sayItem(w); setTimeout(() => sayItem(w), 150); }
+  opts.forEach((o,i) => $("c"+i).onclick = () => {
+    if (locked) return;
+    const good = opts.indexOf(answer);
+    document.querySelectorAll(".choice").forEach((b,k)=> b.classList.add(k===good ? "good" : "miss"));
+    shoot(o === answer, [-110,0,110][i]);
+  });
+}
+
+/* Correction d'un mot tapé (séparée de l'écran pour pouvoir la tester) */
+function judgeOne(c, typed, target, isEn, pre, others){
+  typed = String(typed).trim(); if (!typed) return "no";
+  const rank = {ok:2, almost:1, no:0};
+  const tries = pre ? [pre + typed, pre + " " + typed, typed] : [typed];
+  if (others && tries.some(t => others.map(clean).includes(clean(t))) && !tries.some(t => clean(t) === clean(target))) return "no";
+  return tries.map(t => check(t, target, isEn, themeWords(c, isEn))).sort((a,b) => rank[b]-rank[a])[0];
+}
+function askWrite(){
+  const {w, toEn} = queue[pos];
+  const three = toEn && w.forms;
+  const names = ["base verbale","prétérit","participe passé"];
+  const fields = three
+    ? w.forms.map((f,k)=>`<div class="lang">${names[k]}</div><label class="field" for="ans${k}"><span class="pre">${hintFor(f)}</span><input id="ans${k}" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="${k<2?"next":"go"}" aria-label="${names[k]}"></label>`).join("")
+    : `<label class="field" for="ans0"><span class="pre">${toEn ? hintFor(w.en) : ""}</span><input id="ans0" type="text" ${w.num && !toEn ? 'inputmode="numeric"' : ""} autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Ta réponse"></label>`;
+  $("game").innerHTML = `
+    <div class="card">
+      <div class="ask">${three ? "Écris les 3 formes de ce verbe en anglais" : toEn ? "Écris ce mot en " + LN() : w.num ? "Écris ce nombre en chiffres" : "Écris ce mot en français"}</div>
+      <div class="word">${toEn ? w.fr : show(w)}</div>
+      ${toEn ? `` : `<button class="say" id="say" type="button">🔊 Écouter</button>`}
+    </div>
+    <form class="write" id="wf" autocomplete="off">
+      <div class="lang">${toEn ? FL() + " Continue le mot en " + LN() + " :" : w.num ? "🔢 En chiffres :" : "🇫🇷 En français :"}</div>
+      ${fields}
+      <button class="next" type="submit">VALIDER</button>
+    </form>`;
+  if (!toEn) { $("say").onclick = () => sayItem(w); setTimeout(() => sayItem(w), 150); }
+  const inputs = [...document.querySelectorAll("#wf input")];
+  inputs.forEach((inp,k) => inp.addEventListener("keydown", e => {
+    if (e.key === "Enter" && k < inputs.length-1) { e.preventDefault(); inputs[k+1].focus(); }
+  }));
+  $("wf").onsubmit = e => {
+    e.preventDefault(); if (locked) return;
+    const allEmpty = inputs.every(i => !i.value.trim());
+    let results;
+    if (three) results = w.forms.map((f,k) => judgeOne(cat, inputs[k].value, f, true, hintFor(f), w.forms.filter((_,j)=>j!==k)));
+    else if (toEn) results = [judgeOne(cat, inputs[0].value, w.en, true, hintFor(w.en), w.forms ? w.forms.slice(1) : null)];
+    else results = [judgeOne(cat, inputs[0].value, w.fr, false, "", null)];
+    const res = results.includes("no") ? "no" : results.includes("almost") ? "almost" : "ok";
+    inputs.forEach(i => i.disabled = true); $("wf").querySelector("button").hidden = true;
+    shoot(res !== "no", [-110,0,110][Math.floor(Math.random()*3)], res === "almost", allEmpty);
+  };
+  setTimeout(() => { try { inputs[0].focus({preventScroll:true}); } catch(e){} }, 50);
+}
+
+const show = w => w.forms ? w.forms.join(" · ") : w.en;
+function formsBox(w){
+  if (!w.forms) return "";
+  const [b,p,pp] = w.forms;
+  return `<div class="forms"><div class="fam">${w.fam} · ${w.fr}</div>
+    <div class="fgrid"><div>${b}<small>base verbale</small></div><div>${p}<small>prétérit</small></div><div>${pp}<small>participe passé</small></div></div></div>`;
+}
+
+/* Une seule carte après la réponse : la bonne réponse en gros, sa traduction, la règle. Tout le reste disparaît. */
+const NOTE_NO = "La bonne réponse :", NOTE_ALMOST = "Juste une petite faute. Ça s'écrit :";
+function grid(w){
+  const [b,p,pp] = w.forms;
+  return `<div class="fgrid"><div>${b}<small>base verbale</small></div><div>${p}<small>prétérit</small></div><div>${pp}<small>participe passé</small></div></div>`;
+}
+function result(state, note, mainHTML, subHTML, extraHTML, ruleHTML, sentence){
+  const tag = state === "no" ? "❌ Pas tout à fait" : "✅ Juste ! BUT !";
+  $("game").innerHTML = `<div class="result">
+    <div class="rtag${state === "no" ? " no" : ""}">${tag}</div>
+    ${note ? `<div class="rnote">${note}</div>` : ""}
+    ${mainHTML ? `<div class="${sentence ? "rsent" : "rmain"}">${mainHTML}</div>` : ""}
+    ${subHTML ? `<div class="rsub">${subHTML}</div>` : ""}
+    ${extraHTML || ""}
+    ${ruleHTML ? `<div class="rrule">${ruleHTML}</div>` : ""}
+  </div>`;
+  const n = document.createElement("button");
+  n.className = "next"; n.type = "button"; n.textContent = "TIR SUIVANT"; n.onclick = next;
+  $("game").append(n);
+  try { window.scrollTo({top:0, behavior:"smooth"}); } catch(e){}
+  setTimeout(() => { try { n.focus({preventScroll:true}); } catch(e){} }, 30);
+}
+
+function shoot(ok, side, almost, dunno){
+  locked = true; rec(queue[pos].w, ok ? (almost ? "almost" : "ok") : dunno ? "dunno" : "no");
+  const item = queue[pos], w = item.w;
+  $("ball").style.transform = `translate(${side}px,-${ok?110:95}px) scale(.75)`;
+  if (ok){
+    $("keeper").style.transform = `translateX(${side === 0 ? 110 : -side}px)`;
+    $("banner").textContent = "BUT !"; $("banner").style.color = "var(--gold)";
+  } else {
+    $("keeper").style.transform = `translateX(${side}px)`;
+    $("banner").textContent = "ARRÊT !"; $("banner").style.color = "var(--save)";
+    requeue(item); beep();
+  }
+  $("banner").classList.add("show");
+  sayItem(w);
+  const needButton = !ok || almost || !!w.forms || mode === "write";
+  if (!needButton) { setTimeout(next, 1300); return; }
+  const note = !ok ? NOTE_NO : almost ? NOTE_ALMOST : "";
+  if (w.forms) result(ok ? "ok" : "no", note, "", esc(w.fr), grid(w) + `<div class="rnote">${w.fam}</div>`, "", false);
+  else if (item.toEn) result(ok ? "ok" : "no", note, esc(w.en), "= " + esc(w.fr), "", w.rule || "", false);
+  else result(ok ? "ok" : "no", note, esc(w.fr), "= " + esc(w.en), "", w.rule || "", false);
+}
+
+/* Un item raté revient une seule fois, à la fin du match. */
+function requeue(item){
+  if (!missed.includes(item.w)) missed.push(item.w);
+  if (item.retry) return;
+  queue.push({...item, retry:true}); total++;
+}
+/* Petit bip doux en cas d'erreur (activé au COUP D'ENVOI, iPhone oblige). */
+let actx = null;
+function unlockBeep(){ try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch(e){} }
+function beep(){
+  try {
+    if (!actx) return; actx.resume();
+    const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
+    o.type = "sine"; o.frequency.setValueAtTime(440, t); o.frequency.exponentialRampToValueAtTime(300, t + .22);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.12, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .25);
+    o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + .27);
+  } catch(e){}
+}
+function next(){
+  pos++;
+  if (pos >= queue.length) return finish();
+  ask();
+}
+
+/* ===== Les verbes en phrase ===== */
+const plain = t => t.replace(/[*_]/g, "");
+const fmt = t => t.replace(/\*(.+?)\*/g, '<b style="color:#d4343f">$1</b>').replace(/_(.+?)_/g, '<u>$1</u>');
+function seenGet(){ try { return JSON.parse(localStorage.getItem("seenPhr") || "{}"); } catch(e){ return {}; } }
+function seenAdd(key){ const o = seenGet(); o[key] = (o[key] || 0) + 1; try { localStorage.setItem("seenPhr", JSON.stringify(o)); } catch(e){} }
+let doneThisMatch = new Set();
+function lettersFor(key){ const n = seenGet()[key] || 0; return n < 2 ? 2 : n === 2 ? 1 : 0; }
+function speakSentence(t){ speak(plain(t)); }
+function animate(ok, side){
+  if (!ok) beep();
+  $("ball").style.transform = `translate(${side}px,-${ok?110:95}px) scale(.75)`;
+  $("keeper").style.transform = ok ? `translateX(${side === 0 ? 110 : -side}px)` : `translateX(${side}px)`;
+  $("banner").textContent = ok ? "BUT !" : "ARRÊT !"; $("banner").style.color = ok ? "var(--gold)" : "var(--save)";
+  $("banner").classList.add("show");
+}
+const RULE_TXT = `<b>Yesterday / last… / ago</b> = action terminée dans le passé, donc <b>prétérit</b> (2e colonne).<br>Le prétérit est le même avec I, you, he, she, we, they.`;
+
+function askPhrase(){
+  const item = queue[pos], w = item.w, toEn = item.toEn;
+  const key = w.id + (toEn ? ":t" : ":v");
+  const target = toEn ? w.forms[1] : w.forms[0];
+  const others = toEn ? [w.forms[0]] : [w.forms[1], w.forms[2]].filter(f => f !== target);
+  const n = lettersFor(key), pre = target.slice(0, n);
+  const gap = w.en.replace(/\*(.+?)\*/, `<span style="display:inline-block;min-width:3.5em;border-bottom:3px solid var(--ink);color:#d4343f">${pre}</span> <i style="font-size:.8em;color:#3b5a47">(${w.forms[0]})</i>`);
+  $("game").innerHTML = toEn ? `
+    <div class="card">
+      <div class="ask">Traduis le verbe en anglais, au prétérit</div>
+      <div style="font-size:22px;font-weight:700;line-height:1.35">${fmt(w.fr).replace(/<b[^>]*>|<\/b>/g,"")}</div>
+      <div style="font-size:20px;line-height:1.5;margin-top:6px">${fmt(gap)}</div>
+    </div>` : `
+    <div class="card">
+      <div class="ask">Écris la base verbale du verbe en rouge</div>
+      <div style="font-size:22px;font-weight:700;line-height:1.35">${fmt(w.en)}</div>
+      <button class="say" id="say" type="button">🔊 Écouter</button>
+    </div>`;
+  const form = document.createElement("form"); form.className = "write"; form.id = "wf"; form.autocomplete = "off";
+  form.innerHTML = `
+      <div class="lang">${toEn ? "🇬🇧 Le verbe au prétérit :" : "🇬🇧 La base verbale (1re colonne) :"}</div>
+      <label class="field" for="ans0"><span class="pre">${pre}</span><input id="ans0" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Ta réponse"></label>
+      <button class="next" type="submit" id="fire">VALIDER</button>`;
+  $("game").append(form);
+  if (!toEn) { $("say").onclick = () => speakSentence(w.en); setTimeout(() => speakSentence(w.en), 150); }
+  const inp = $("ans0");
+  form.onsubmit = e => {
+    e.preventDefault(); if (locked) return;
+    const typed = inp.value.trim();
+    let res;
+    if (!typed) res = "dunno";
+    else {
+      const tries = pre && !clean(typed).startsWith(clean(pre)) ? [pre + typed, typed] : [typed];
+      const rank = {ok:2, almost:1, no:0};
+      if (tries.some(t => others.map(clean).includes(clean(t))) && !tries.some(t => clean(t) === clean(target))) res = "no";
+      else res = tries.map(t => check(t, target, true)).sort((a,b) => rank[b]-rank[a])[0];
+    }
+    if (!doneThisMatch.has(key)) { doneThisMatch.add(key); seenAdd(key); }
+    rec(w, res); if (res === "dunno") res = "no";
+    locked = true; inp.disabled = true; $("fire").hidden = true;
+    animate(res !== "no", [-110,0,110][Math.floor(Math.random()*3)]);
+    if (res === "no") requeue(item);
+    after(w, res === "no" ? "no" : "ok", res === "no" ? NOTE_NO : res === "almost" ? NOTE_ALMOST : "");
+  };
+  setTimeout(() => { try { inp.focus({preventScroll:true}); } catch(e){} }, 50);
+}
+
+function after(w, state, note){
+  result(state, note, fmt(w.en), plain(w.fr), grid(w.verb), RULE_TXT, true);
+  speakSentence(w.en);
+}
+
+function finish(){
+  try { logSeance(true); } catch(e){}
+  addMatch();
+  resetScene(); drawTrack(); $("dir").hidden = true;
+  $("banner").textContent = "FIN DU MATCH"; $("banner").style.color = "var(--gold)"; $("banner").classList.add("show");
+  $("game").innerHTML = `
+    <div class="end">
+      <h2>Match terminé !</h2>
+      ${hlpEnd()}
+      ${statsLine()}
+      ${missed.length ? `<p><b>Les mots retravaillés pendant ce match :</b></p>
+        <ul>${missed.map(w=>w.pc ? `<li><b>${w.a}</b><br>${w.mem}</li>` : w.vf ? `<li><b>${w.v ? "VRAI" : "FAUX"}</b><br>${w.keep}</li>` : w.gap ? `<li><b>${esc(full(w.en))}</b><br>${esc(full(w.fr))}</li>` : w.phrase ? `<li><b>${w.forms.join(" · ")}</b><br>${plain(w.en)}</li>` : `<li><b>${w.forms ? w.forms.join(" · ") : w.en}</b> = ${w.fr}</li>`).join("")}</ul>` : ``}
+      <button class="next" id="again" type="button">REJOUER CE MATCH</button>
+      <button class="dir" id="tomenu" type="button" style="color:var(--ink);background:#fff;border-color:var(--ink)">🧤 Changer de gardien</button>
+    </div>`;
+  $("again").onclick = newMatch;
+  $("tomenu").onclick = setup;
+  if (CATS[cat].pc) {
+    pcCntAdd("m", pcStepAtStart);
+    const now = pcStep(), up = now > pcStepAtStart;
+    $("again").textContent = !up ? "⚽ MATCH SUIVANT" : now >= PC_STEPS.length ? "🧪 MES ÉTAPES" : "🧪 VOIR L'ÉTAPE SUIVANTE";
+    $("again").onclick = up ? pcHome : pcMatch;
+    if (up) $("again").insertAdjacentHTML("beforebegin", `<div class="rtag">🎉 ${now >= PC_STEPS.length ? "Toutes les étapes sont finies !" : "Étape " + (pcStepAtStart+1) + " finie ! L'étape " + (now+1) + " est ouverte."}</div>`);
+    const b = document.createElement("button"); b.className = "dir"; b.type = "button"; b.textContent = "🧪 Mes étapes (vidéos, cartes)";
+    b.style.cssText = "color:var(--ink);background:#fff;border-color:var(--ink)"; b.onclick = pcHome;
+    $("tomenu").before(b);
+  }
+}
+
+$("dir").onclick = () => {
+  enToFr = !enToFr;
+  $("dir").textContent = enToFr ? "🇬🇧 → 🇫🇷" : "🇫🇷 → 🇬🇧";
+  newMatch();
+};
+
+
+/* ===== Suivi pour la maman (enregistré automatiquement, jamais montré à Basile) ===== */
+const seanceNo = (getStats().n || 0) + 1;
+function sGet(){ try { return JSON.parse(localStorage.getItem("suivi") || "{}"); } catch(e){ return {}; } }
+function sSet(o){ try { localStorage.setItem("suivi", JSON.stringify(o)); } catch(e){} }
+function itemKey(w){ return w.why ? w.key : w.pc ? w.key : w.vf ? w.fr.replace(/<[^>]+>/g,"") : w.gap ? full(w.en) : w.phrase ? plain(w.en) : show(w); }
+function rec(w, res){
+  const o = sGet(); o.items = o.items || {};
+  const t = (o.items[cat] = o.items[cat] || {}), k = itemKey(w);
+  const c = (t[k] = t[k] || {ok:0, almost:0, no:0, dunno:0});
+  c[res] = (c[res] || 0) + 1; sSet(o);
+  const it = queue[pos]; if (it && it.w === w) { grade(cat, w, it.toEn, res); if (!it.retry) { mFirst.tot++; if (res === "ok" || res === "almost") mFirst.ok++; } }
+}
+function logSeance(done){
+  const o = sGet(); o.log = o.log || [];
+  if (!done) o.log.push({n:seanceNo, cat, mode, toEn:toEnAll, d:new Date().toISOString(), fin:false});
+  else if (o.log.length) o.log[o.log.length-1].fin = true;
+  o.log = o.log.slice(-80); sSet(o);
+}
+/* Le bilan ne montre que ce qui s'est passé depuis le dernier bilan COPIÉ.
+   Au moment de copier, l'appli garde une « photo » des compteurs ; le bilan suivant fait la différence. */
+function snapGet(){ try { return JSON.parse(localStorage.getItem("bilanSnap") || "null"); } catch(e){ return null; } }
+function snapSave(){
+  const s = {d:new Date().toISOString(), suivi:(sGet().items || {}), maCnt:maCntGet(), faCnt:faCntGet("faCnt"), fpCnt:faCntGet("fpCnt"), pcCnt:pcCntGet(), dsCnt:dsCntGet()};
+  try { localStorage.setItem("bilanSnap", JSON.stringify(s)); } catch(e){}
+}
+function minus(now, old){
+  if (typeof now === "number") return Math.max(0, now - (typeof old === "number" ? old : 0));
+  if (Array.isArray(now)) return now.map((x, i) => minus(x, old && old[i]));
+  if (now && typeof now === "object") { const o = {}; Object.keys(now).forEach(k => o[k] = minus(now[k], old && old[k])); return o; }
+  return now;
+}
+let SNAP = null;
+const D = (k, now) => SNAP ? minus(now, SNAP[k]) : now;
+const PCN = {sym:"symbole : ", nom:"atome : ", coul:"couleur : ", form:"formule : ", mol:"molécule : ", cnt:"compter dans ", am:"atome ou molécule : ",
+  def:"définition : ", tr:"", rp:"réactif ou produit : ", co:"coefficient : ", cc:"compter dans "};
+const nice = (c, k) => CATS[c] && CATS[c].pc ? k.split("|").reduce((s, p, i) => i === 0 ? (PCN[p] !== undefined ? PCN[p] : p + " ") : s + (i > 1 ? " · " : "") + p, "") : k;
+const fday = d => new Date(d).toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"});
+function bilanText(){
+  SNAP = snapGet();
+  const o = sGet(), all = o.items || {}, items = D("suivi", all), lines = [];
+  lines.push("BILAN TIRS AU BUT · " + new Date().toLocaleDateString("fr-FR"));
+  lines.push(SNAP ? "Depuis le dernier bilan copié (" + fday(SNAP.d) + ")" : "Depuis le début");
+  const shown = new Set();
+  Object.keys(CATS).forEach(c => {
+    const t = items[c]; if (!t) return;
+    let ok=0, al=0, no=0, dk=0; const hard = [];
+    Object.entries(t).forEach(([k,v]) => { ok+=v.ok||0; al+=v.almost||0; no+=v.no||0; dk+=v.dunno||0;
+      const bad = (v.no||0) + (v.dunno||0); if (bad) { hard.push([k, bad, (v.ok||0) + (v.almost||0)]); shown.add(c + "|" + k); } });
+    const tot = ok+al+no+dk; if (!tot) return;
+    lines.push("", "• " + CATS[c].label.toUpperCase());
+    lines.push("   ✅ Réussies : " + (ok+al) + " sur " + tot + " (" + Math.round(100*(ok+al)/tot) + " %)");
+    if (al) lines.push("   ✏️ Dont petites fautes : " + al);
+    if (no) lines.push("   ❌ Ratées : " + no);
+    if (dk) lines.push("   🤔 Laissées vides (« je ne sais pas ») : " + dk);
+    if (hard.length) { lines.push("   À revoir :");
+      hard.sort((a,b) => b[1]-a[1]).slice(0,6).forEach(h => lines.push("     – " + nice(c, h[0]) + " (raté " + h[1] + " fois, réussi " + h[2] + " fois)")); }
+  });
+  try { const K = D("pcCnt", pcCntGet()); if (K.t.some(x=>x) || K.m.some(x=>x)) { lines.push("", "• PHYSIQUE-CHIMIE · ENTRAÎNEMENTS ET MATCHS");
+    const fd = d => d ? " (dernier : " + fday(d) + ")" : "";
+    PC_STEPS.forEach((st, i) => { const p = pcProgress(i); if (!K.t[i] && !K.m[i]) return;
+      lines.push("   Étape " + (i+1) + " · " + st.title + " : " + p.ok + " questions réussies sur " + p.tot);
+      lines.push("     🃏 entraînements : " + (K.t[i]||0) + fd(K.lt[i]) + " · ⚽ matchs terminés : " + (K.m[i]||0) + fd(K.lm[i])); }); } } catch(e){}
+  try { dsBilan(lines); } catch(e){}
+  try { hlpBilan(lines); } catch(e){}
+  try { maBilan(lines); } catch(e){}
+  try { faBilan(lines); } catch(e){}
+  const frag = [];
+  Object.keys(CATS).forEach(c => { const t = all[c]; if (!t) return;
+    Object.entries(t).forEach(([k,v]) => { const bad = (v.no||0) + (v.dunno||0), good = (v.ok||0) + (v.almost||0);
+      if (bad >= 2 && bad >= good && !shown.has(c + "|" + k)) frag.push(CATS[c].label + " · " + nice(c, k)); }); });
+  if (frag.length) { lines.push("", "⚠️ TOUJOURS FRAGILE (raté plus souvent que réussi, pas rejoué depuis)"); frag.slice(0, 8).forEach(f => lines.push("   – " + f)); }
+  const log = (o.log || []).filter(x => !SNAP || x.d > SNAP.d).slice(-15).reverse();
+  if (log.length) { lines.push("", "DERNIÈRES SÉANCES");
+    log.forEach(x => lines.push("   n° " + x.n + " · " + fday(x.d) + " · " + (CATS[x.cat] ? CATS[x.cat].label : x.cat) + " · " + (x.fin ? "terminée" : "pas terminée"))); }
+  if (lines.length === 2) lines.push("", "Rien de nouveau depuis le dernier bilan.");
+  SNAP = null;
+  return lines.join("\n");
+}
+function bilan(){
+  locked = true; $("track").innerHTML = ""; resetScene();
+  const txt = bilanText();
+  $("game").innerHTML = `<div class="setup"><h2>BILAN (PARENT)</h2>
+    <textarea id="btxt" readonly style="width:100%;box-sizing:border-box;height:340px;font:15px var(--body);border:2px solid var(--ink);border-radius:10px;padding:8px">${esc(txt)}</textarea>
+    <button class="next" id="bcopy" type="button">COPIER LE BILAN</button>
+    <p class="stats" id="bmsg">Collez-le dans la conversation avec Claude pour avoir l'analyse.<br>Le prochain bilan repartira du moment où vous copiez.</p>
+    <button class="dir" id="bback" type="button" style="color:var(--ink);background:#fff;border-color:var(--ink)">Retour au jeu</button></div>`;
+  $("bcopy").onclick = async () => {
+    try { await navigator.clipboard.writeText(txt); snapSave(); $("bmsg").textContent = "Copié ✔ Le prochain bilan repartira d'ici."; }
+    catch(e){ const t = $("btxt"); t.focus(); t.select(); snapSave(); $("bmsg").textContent = "Le texte est sélectionné : utilisez « Copier »."; }
+  };
+  $("bback").onclick = setup;
+}
+let taps = [];
+document.querySelector("h1").addEventListener("click", () => {
+  const now = Date.now(); taps = taps.filter(t => now - t < 3000); taps.push(now);
+  if (taps.length >= 5) { taps = []; bilan(); }
+});
+
+/* ===== Répétition espacée (système de Leitner) =====
+   Chaque mot ou phrase a une « boîte », séparément dans chaque sens (comprendre ≠ savoir dire).
+   - Bonne réponse du premier coup : il monte d'une boîte et revient plus tard.
+   - Petite faute : il reste dans sa boîte.
+   - Raté ou « Je ne sais plus » : il retourne en boîte 1 et revient le lendemain.
+   Seule la première réponse du match compte (les reprises dans le même match ne font pas monter).
+   Délais par boîte, en jours : 1 · 3 · 7 · 14 · 30 · 60. */
+const INTERVALS = [0, 1, 3, 7, 14, 30, 60];
+const today = () => { const d = new Date(); return Math.floor((d - d.getTimezoneOffset()*60000) / 86400000); };
+function srsGet(){ try { return JSON.parse(localStorage.getItem("srs") || "{}"); } catch(e){ return {}; } }
+function srsSet(o){ try { localStorage.setItem("srs", JSON.stringify(o)); } catch(e){} }
+const srsKey = (c, w, toEn) => c + "|" + itemKey(w) + "|" + (toEn ? "fr>en" : "en>fr");
+let graded = new Set();
+function grade(c, w, toEn, res){
+  const k = srsKey(c, w, toEn); if (graded.has(k)) return; graded.add(k);
+  const S = srsGet(), cur = S[k] || {b:0};
+  let b = cur.b;
+  if (res === "ok") b = Math.min(b + 1, 6);
+  else if (res === "almost") b = Math.max(b, 1);
+  else b = 1;
+  S[k] = {b, due: today() + INTERVALS[b], last: today()}; srsSet(S);
+  if (CATS[c].pc && (res === "ok" || res === "almost")) pcOkAdd(c, w);
+}
+function playsGet(){ try { return JSON.parse(localStorage.getItem("plays") || "{}"); } catch(e){ return {}; } }
+function countPlay(c){ const P = playsGet(); P[c] = (P[c] || 0) + 1; P._last = c; P["_d_" + c] = today(); P["_dir_" + c] = toEnAll;
+  if (SUBJECTS.en.themes.includes(c)) P._enn = (P._enn || 0) + 1;
+  try { localStorage.setItem("plays", JSON.stringify(P)); } catch(e){} }
+function variantOf(c, P){ const list = PER_THEME[c]; return list[(P[c] || 0) % list.length]; }
+function themeState(c, toEn, S){
+  const t = today(); let due = 0, fresh = 0, next = Infinity;
+  CATS[c].list.forEach(w => { const s = S[srsKey(c, w, toEn)];
+    if (!s) fresh++; else if (s.due <= t) due++; else next = Math.min(next, s.due); });
+  return {due, fresh, next};
+}
+function pickTheme(){
+  const S = srsGet(), P = playsGet();
+  const rows = (subject === "pc" ? pcPool() : subject === "en" ? enPool() : SUBJECTS[subject].themes).map(c => {
+    const fx = CATS[c].dirFixed, none = {due:0, fresh:0, next:Infinity};
+    const st = fx === undefined ? [false, true].map(d => themeState(c, d, S)) : fx ? [none, themeState(c, true, S)] : [themeState(c, false, S), none];
+    const due = st[0].due + st[1].due, fresh = st[0].fresh + st[1].fresh;
+    let toEn;
+    if (st[0].due !== st[1].due) toEn = st[1].due > st[0].due;
+    else if (st[0].fresh !== st[1].fresh) toEn = st[1].fresh > st[0].fresh;
+    else toEn = P["_dir_" + c] === undefined ? variantOf(c, P)[1] : !P["_dir_" + c];
+    if (CATS[c].dirFixed !== undefined) toEn = CATS[c].dirFixed;
+    /* Priorité : 1) un thème avec au moins 5 items à revoir aujourd'hui (le plus chargé d'abord),
+       2) un thème qui a encore des items jamais vus (le moins joué d'abord),
+       3) un thème avec quelques items à revoir. */
+    const tier = due >= 5 ? 3 : fresh > 0 ? 2 : due > 0 ? 1 : 0;
+    return {c, toEn, tier, due, plays: P[c] || 0, next: Math.min(st[0].next, st[1].next), d: P["_d_" + c] ?? -1};
+  });
+  let pool = rows.filter(r => r.tier > 0 && r.c !== P._last);
+  if (!pool.length) pool = rows.filter(r => r.tier > 0);
+  let r;
+  if (pool.length) r = pool.sort((a,b) => b.tier - a.tier || (a.tier === 2 ? a.plays - b.plays : 0) || b.due - a.due || a.d - b.d)[0];
+  else r = rows.filter(x => x.c !== P._last).sort((a,b) => a.next - b.next)[0] || rows[0];
+  cat = r.c; toEnAll = r.toEn;
+  const list = PER_THEME[cat], k0 = P[cat] || 0;
+  mode = list[0][0];
+  for (let i = 0; i < list.length; i++) { const v = list[(k0 + i) % list.length]; if (v[1] === toEnAll) { mode = v[0]; break; } }
+}
+function pickItems(c, toEn){
+  const S = srsGet(), t = today(), list = CATS[c].list;
+  const st = w => S[srsKey(c, w, toEn)];
+  const due = list.filter(w => st(w) && st(w).due <= t).sort((a,b) => st(a).due - st(b).due || st(a).b - st(b).b);
+  const fresh = shuffle(list.filter(w => !st(w)));
+  const later = list.filter(w => st(w) && st(w).due > t).sort((a,b) => st(a).b - st(b).b || st(a).due - st(b).due);
+  if (CATS[c].pc) { const o = pcOkGet(), notOk = shuffle(list.filter(w => !pcOkHas(c, w, o)));
+    return shuffle([...notOk, ...[...due, ...fresh, ...later].filter(w => !notOk.includes(w))].slice(0, WRITE_N)); }
+  return shuffle([...due, ...fresh, ...later].slice(0, c === "verbs" ? 7 : WRITE_N));
+}
+
+</script>
+<script src="anglais.js?v=28nov"></script>
+<script src="espagnol.js?v=28nov"></script>
+<script src="maths.js?v=28nov"></script>
+<script src="francais.js?v=28nov"></script>
+<script src="physique.js?v=28nov"></script>
+<script src="site.js?v=28nov"></script>
+<script>
+pickTheme();
+applyKit();
+if (!siteOuvrir()) setup();
+</script>
+
+</body></html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="56e91937-ac83-43a7-a390-0aac441457e4" data-app-host="app.netlify.com" data-account-tier="free"></script>
