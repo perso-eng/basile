@@ -96,12 +96,13 @@ const JOURS = {
    },
    "Maths": {
     "sujet": "Chapitre 10 · Agrandissement et réduction, puis chapitre 3 · Multiplier deux fractions",
-    "video": {
-     "titre": "Multiplier et diviser les nombres rationnels",
-     "url": "https://www.schoolmouv.fr/cours/additionner-soustraire-multiplier-et-diviser-les-nombres-rationnels/cours-video"
-    },
+    "videos": [
+     {"titre": "Agrandissement et réduction d'une figure géométrique", "url": "https://www.schoolmouv.fr/cours/etudier-l-effet-d-un-agrandissement-et-d-une-reduction/cours-video"},
+     {"titre": "Multiplier et diviser les nombres rationnels", "url": "https://www.schoolmouv.fr/cours/additionner-soustraire-multiplier-et-diviser-les-nombres-rationnels/cours-video"}
+    ],
     "exos": [{
      "id": "m76",
+     "video": {"titre": "Agrandissement et réduction d'une figure géométrique", "url": "https://www.schoolmouv.fr/cours/etudier-l-effet-d-un-agrandissement-et-d-une-reduction/cours-video"},
      "titre": "Exercice 76 · chapitre 10",
      "enonce": "On considère les trois figures suivantes.<ul><li>Figure 1 : un carré de côté 5 cm.</li><li>Figure 2 : un rectangle de longueur 8 cm et de largeur 4 cm.</li><li>Figure 3 : un disque de rayon 6 cm.</li></ul>",
      "aide": "Au tableau, la prof a écrit :<br>Aire (carré) = côté × côté<br>Aire (rectangle) = longueur × largeur<br>Aire (disque) = π × rayon²",

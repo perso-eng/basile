@@ -30,7 +30,7 @@ textarea:focus{outline:none;border-color:var(--grass2)}
 .go{background:var(--grass);color:#fff;border:0;border-radius:12px;padding:14px 28px;font:700 22px Verdana,Arial,sans-serif;cursor:pointer;margin-top:12px}
 .go:disabled{opacity:.5;cursor:default}
 .state{font-weight:700;margin-top:10px}
-a.vid{display:inline-block;background:#e8f3ea;border:2px solid var(--grass2);border-radius:12px;padding:12px 20px;color:var(--ink);text-decoration:none;font-weight:700}
+a.vid{margin:4px 0;display:inline-block;background:#e8f3ea;border:2px solid var(--grass2);border-radius:12px;padding:12px 20px;color:var(--ink);text-decoration:none;font-weight:700}
 .none{color:var(--mute)}
 iframe{display:none}
 .exo{border-top:1px solid #ddd;padding-top:8px}.exo h4{margin:6px 0}.enonce{font-size:17px;line-height:1.5}.aide{background:#eef5ff;border-radius:8px;padding:8px;margin:8px 0}.q{font-weight:bold;margin-top:14px}.case{display:block;margin:6px 0;font-size:15px}.case textarea{width:100%;font-size:17px}
@@ -103,6 +103,7 @@ function exoHtml(x){
   let n = 0;
   return `<div class="exo"><h4>📐 ${esc(x.titre)}</h4><div class="enonce">${x.enonce}</div>
     ${x.aide ? `<div class="aide">${x.aide}</div>` : ""}
+    ${x.video ? `<p>🆘 Si ça coince : <a class="vid" href="${esc(x.video.url)}" target="_blank" rel="noopener">▶️ ${esc(x.video.titre)}</a></p>` : ""}
     ${x.questions.map(q => `<p class="q">${esc(q.q)}</p>` + q.cases.map(c => { const i = n++;
       return `<label class="case">${esc(c)}<textarea rows="2" data-k="${exoCle(x,i)}">${esc(store.get(exoCle(x,i)) || "")}</textarea></label>`; }).join("")).join("")}
     <button class="go" id="go_${x.id}">📤 J'envoie mon exercice</button>
@@ -132,7 +133,8 @@ function matiere(m){
       <button class="go" id="go">📤 Enregistrer</button>
       <div class="state" id="st">${envoye(m) ? "✅ Déjà enregistré aujourd'hui. Tu peux compléter et renvoyer." : ""}</div></div>
     <div class="card"><h3>🎬 La vidéo</h3>
-      ${info.video ? `<a class="vid" href="${esc(info.video.url)}" target="_blank" rel="noopener">▶️ ${esc(info.video.titre)}</a>` : '<p class="none">Pas de vidéo pour ce cours.</p>'}</div>
+      ${(() => { const vs = info.videos || (info.video ? [info.video] : []);
+        return vs.length ? vs.map(v => `<a class="vid" href="${esc(v.url)}" target="_blank" rel="noopener">▶️ ${esc(v.titre)}</a>`).join("<br>") : '<p class="none">Pas de vidéo pour ce cours.</p>'; })()}</div>
     <div class="card"><h3>⚽ Je mémorise</h3>
       ${CODE_APPLI[m] ? `<a class="vid" href="appli/?mat=${CODE_APPLI[m]}${info.seance !== undefined ? "&s=" + info.seance : ""}">⚽ M'entraîner en ${esc(m.toLowerCase())}</a>` : '<p class="none">Bientôt ici.</p>'}</div>
     <div class="card"><h3>✏️ Mes exercices</h3>
