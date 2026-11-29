@@ -80,10 +80,12 @@ function accueil2(){
   /* 1) Obligatoire : ce que j'ai retenu du dernier jour de cours + les exercices de maths pas encore envoyés */
   const taches = [];
   const dernier = jours[0];
+  const jourLibre = !(EMPLOI_DU_TEMPS[d.getDay()] || []).length; /* mercredi, samedi, dimanche : pas de cours */
+  const rattrapage = [];
   if (dernier) {
     const dd = new Date(dernier + "T12:00:00");
     (EMPLOI_DU_TEMPS[dd.getDay()] || []).filter(m => JOURS[dernier].matieres[m]).forEach(m =>
-      taches.push({k: dernier, m, em: "🧠", txt: "J'écris ce que j'ai retenu · " + m, sous: "Cours de " + nomJour(dernier) + " · 5 min", fait: store.get("envoye|" + dernier + "|" + m) === "1"}));
+      (jourLibre ? rattrapage : taches).push({k: dernier, m, em: "🧠", txt: "J'écris ce que j'ai retenu · " + m, sous: "Cours de " + nomJour(dernier) + " · 5 min", fait: store.get("envoye|" + dernier + "|" + m) === "1"}));
   }
   jours.slice().reverse().forEach(k => {
     const mm = JOURS[k].matieres.Maths;
@@ -98,11 +100,13 @@ function accueil2(){
     ${taches.map((t, i) => `<button class="mat tache${t.fait ? " fait" : ""}" data-i="${i}"><span class="em">${t.fait ? "✅" : t.em}</span>
       <span><span class="nom">${esc(t.txt)}</span><br><span class="suj">${esc(t.sous)}</span></span></button>`).join("")}
     <h3>🎯 Au choix</h3>
+    ${rattrapage.filter(t => !t.fait).map(t => `<button class="mat ratt" data-i="${rattrapage.indexOf(t)}"><span class="em">🧠</span><span><span class="nom">${esc(t.txt)}</span><br><span class="suj">${esc(t.sous)}</span></span></button>`).join("")}
     <a class="mat" href="appli/" style="text-decoration:none;color:inherit"><span class="em">⚽</span><span><span class="nom">M'entraîner</span><br><span class="suj">La matière que je veux</span></span></a>
     <details><summary class="mat"><span class="em">📚</span><span><span class="nom">Mes cours</span><br><span class="suj">Les vidéos et tout ce qu'on a fait, jour par jour</span></span></summary>
     <div class="list" style="margin-top:10px">${jours.map(k => `<button class="mat jour" data-k="${k}"><span class="em">📅</span><span><span class="nom">${nomJour(k).replace(/^./, c => c.toUpperCase())}</span><br><span class="suj">${esc(Object.keys(JOURS[k].matieres).join(" · "))}</span></span></button>`).join("")}</div></details>
   </div>`;
   document.querySelectorAll(".tache").forEach(b => b.onclick = () => { const t = taches[+b.dataset.i]; cle = t.k; matiere(t.m, t.exo || ""); });
+  document.querySelectorAll(".ratt").forEach(b => b.onclick = () => { const t = rattrapage[+b.dataset.i]; cle = t.k; matiere(t.m, ""); });
   document.querySelectorAll(".jour").forEach(b => b.onclick = () => { cle = b.dataset.k; listeJour(); });
 }
 
