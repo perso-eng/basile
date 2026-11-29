@@ -150,6 +150,11 @@ function matiere(m){
     $("st").textContent = "✅ Enregistré ! Bravo.";
   };
 }
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest('a.vid[target="_blank"]'); if (!a) return;
+  const m = (document.querySelector("h2") || {}).textContent || "";
+  envoyer([{ jour: jourTxt, type: "Vidéo regardée", matiere: m.replace(/^\S+\s/, ""), reponse: a.textContent.replace("▶️", "").trim() }]);
+});
 accueil();
 </script>
 </body>

@@ -80,3 +80,37 @@ function siteOuvrir(){
   if (m === "fr") { faHome(); return true; }
   pickTheme(); newMatch(); return true;
 }
+
+/* ===== Chaque entraînement compte (dimanche 29 novembre 2026) =====
+   Une ligne au début de chaque match ou entraînement, une à la fin, et une s'il quitte avant la fin. */
+let siteEnCours = null;
+function siteBeacon(rows){
+  try { if (navigator.sendBeacon && navigator.sendBeacon(URL_ENVOI, new Blob([JSON.stringify({rows})], {type:"text/plain"}))) return; } catch(e){}
+  siteEnvoyer(rows);
+}
+function siteDebut(matiere, quoi){
+  siteEnCours = {matiere, quoi, t: Date.now()};
+  siteBeacon([{jour: siteJour(), type: "Début", matiere, reponse: quoi}]);
+}
+function siteFin(){ siteEnCours = null; }
+function siteQuitte(){
+  if (!siteEnCours) return;
+  const min = Math.round((Date.now() - siteEnCours.t) / 60000);
+  siteBeacon([{jour: siteJour(), type: "Arrêté avant la fin", matiere: siteEnCours.matiere, reponse: siteEnCours.quoi + " · au bout de " + min + " min"}]);
+  siteEnCours = null;
+}
+addEventListener("pagehide", siteQuitte);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") siteQuitte(); });
+function siteWrap(nom, info){
+  const f = window[nom]; if (typeof f !== "function") return;
+  window[nom] = function(){ try { const [m, q] = info.apply(this, arguments); siteDebut(m, q); } catch(e){} return f.apply(this, arguments); };
+}
+siteWrap("newMatch", () => { const C = CATS[cat]; return [C.pc ? "Physique-chimie" : C.lang === "es" ? "Espagnol" : "Anglais", "Match · " + sitePlain(C.label)]; });
+siteWrap("maMatch", s => ["Maths", "Match · " + (MA_STEPS[s].rev ? "révision" : "séance " + (s + 1) + " · " + MA_STEPS[s].title)]);
+siteWrap("faMatch", s => ["Français", "Match · " + FLS().title.toLowerCase() + (FLS().steps[s] ? " · " + (FLS().steps[s].rev ? "révision" : FLS().steps[s].title) : "")]);
+siteWrap("pcMatch", s => ["Physique-chimie", "Match · étape " + ((s !== undefined ? s : 0) + 1)]);
+siteWrap("pcCards", s => ["Physique-chimie", "Cartes · étape " + ((s !== undefined ? s : 0) + 1)]);
+siteWrap("dsMatch", () => ["Physique-chimie", "Match · spécial DS"]);
+siteWrap("dsCards", () => ["Physique-chimie", "Cartes · spécial DS"]);
+["finish", "maEnd", "faEnd", "dsEnd"].forEach(nom => { const f = window[nom]; window[nom] = function(){ siteFin(); return f.apply(this, arguments); }; });
+{ const f = pcCntAdd; pcCntAdd = function(){ siteFin(); return f.apply(this, arguments); }; }
