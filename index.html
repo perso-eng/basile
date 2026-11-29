@@ -34,6 +34,7 @@ a.vid{margin:4px 0;display:inline-block;background:#e8f3ea;border:2px solid var(
 .none{color:var(--mute)}
 iframe{display:none}
 .exo{border-top:1px solid #ddd;padding-top:8px}.exo h4{margin:6px 0}.enonce{font-size:17px;line-height:1.5}.aide{background:#eef5ff;border-radius:8px;padding:8px;margin:8px 0}.q{font-weight:bold;margin-top:14px}.case{display:block;margin:6px 0;font-size:15px}.case textarea{width:100%;font-size:17px}
+.barre{height:14px;background:#e3e9e1;border-radius:8px;overflow:hidden}.barre div{height:100%;background:var(--green,#3f7d44)}.tache.fait{opacity:.6}details>summary{list-style:none}details>summary::-webkit-details-marker{display:none}h3{margin:14px 0 2px}
 </style>
 </head>
 <body>
@@ -75,11 +76,33 @@ const NOMS_J = ["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi
 function accueil(){ cle = CLE_JOUR; accueil2(); }
 function accueil2(){
   const jours = Object.keys(JOURS).filter(k => k <= CLE_JOUR && JOURS[k].etat === "ok").sort().reverse().slice(0, 5);
-  const btnJour = k => { const dd = new Date(k + "T12:00:00");
-    return `<button class="mat jour" data-k="${k}"><span class="em">📅</span><span><span class="nom">${k === CLE_JOUR ? "Aujourd'hui" : NOMS_J[dd.getDay()] + " " + dd.getDate()}</span><br><span class="suj">${esc(Object.keys(JOURS[k].matieres).join(" · "))}</span></span></button>`; };
+  const nomJour = k => { const dd = new Date(k + "T12:00:00"); return k === CLE_JOUR ? "aujourd'hui" : NOMS_J[dd.getDay()] + " " + dd.getDate(); };
+  /* 1) Obligatoire : ce que j'ai retenu du dernier jour de cours + les exercices de maths pas encore envoyés */
+  const taches = [];
+  const dernier = jours[0];
+  if (dernier) {
+    const dd = new Date(dernier + "T12:00:00");
+    (EMPLOI_DU_TEMPS[dd.getDay()] || []).filter(m => JOURS[dernier].matieres[m]).forEach(m =>
+      taches.push({k: dernier, m, em: "🧠", txt: "J'écris ce que j'ai retenu · " + m, sous: "Cours de " + nomJour(dernier) + " · 5 min", fait: store.get("envoye|" + dernier + "|" + m) === "1"}));
+  }
+  jours.slice().reverse().forEach(k => {
+    const mm = JOURS[k].matieres.Maths;
+    (mm && mm.exos || []).forEach(x => taches.push({k, m: "Maths", em: "✏️", txt: x.titre, sous: "Maths · cours de " + nomJour(k) + " · 20 min environ", fait: store.get("envoye|" + k + "|" + x.id) === "1", exo: x.id}));
+  });
+  const nb = taches.filter(t => t.fait).length;
+  const pct = taches.length ? Math.round(nb * 100 / taches.length) : 100;
   $("app").innerHTML = `<div class="list">
-    <a class="mat" href="appli/" style="text-decoration:none;color:inherit"><span class="em">⚽</span><span><span class="nom">M'entraîner</span><br><span class="suj">Toutes les matières, quand je veux</span></span></a>
-    <h3>📚 Mes cours</h3>` + (jours.length ? jours.map(btnJour).join("") : `<div class="msg">Pas encore de cours.</div>`) + `</div>`;
+    <h3>📋 À faire · ${nb} sur ${taches.length}</h3>
+    <div class="barre"><div style="width:${pct}%"></div></div>
+    ${taches.length && nb === taches.length ? `<div class="msg">🏆 Tout est fait. Bravo ! Maintenant, c'est toi qui choisis 👇</div>` : ""}
+    ${taches.map((t, i) => `<button class="mat tache${t.fait ? " fait" : ""}" data-i="${i}"><span class="em">${t.fait ? "✅" : t.em}</span>
+      <span><span class="nom">${esc(t.txt)}</span><br><span class="suj">${esc(t.sous)}</span></span></button>`).join("")}
+    <h3>🎯 Au choix</h3>
+    <a class="mat" href="appli/" style="text-decoration:none;color:inherit"><span class="em">⚽</span><span><span class="nom">M'entraîner</span><br><span class="suj">La matière que je veux</span></span></a>
+    <details><summary class="mat"><span class="em">📚</span><span><span class="nom">Mes cours</span><br><span class="suj">Les vidéos et tout ce qu'on a fait, jour par jour</span></span></summary>
+    <div class="list" style="margin-top:10px">${jours.map(k => `<button class="mat jour" data-k="${k}"><span class="em">📅</span><span><span class="nom">${nomJour(k).replace(/^./, c => c.toUpperCase())}</span><br><span class="suj">${esc(Object.keys(JOURS[k].matieres).join(" · "))}</span></span></button>`).join("")}</div></details>
+  </div>`;
+  document.querySelectorAll(".tache").forEach(b => b.onclick = () => { const t = taches[+b.dataset.i]; cle = t.k; matiere(t.m, t.exo || ""); });
   document.querySelectorAll(".jour").forEach(b => b.onclick = () => { cle = b.dataset.k; listeJour(); });
 }
 
@@ -120,7 +143,7 @@ function exoBrancher(x, m){
     $("st_" + x.id).textContent = "✅ Envoyé ! Bravo.";
   };
 }
-function matiere(m){
+function matiere(m, versExo){
   const info = (JOURS[cle].matieres[m]) || {};
   const brouillon = store.get("brouillon|" + cle + "|" + m) || "";
   $("app").innerHTML = `
@@ -140,7 +163,9 @@ function matiere(m){
     <div class="card"><h3>✏️ Mes exercices</h3>
       ${(info.exos && info.exos.length) ? info.exos.map(exoHtml).join("") : `<p class="none">${(m === "Maths" || m === "Physique-chimie") ? "Pas d'exercice « À faire » pour ce cours." : "Pas d'exercice à faire sur le site pour cette matière."}</p>`}</div>`;
   (info.exos || []).forEach(x => exoBrancher(x, m));
+  if (versExo && $("go_" + versExo)) $("go_" + versExo).closest(".exo").scrollIntoView();
   $("back").onclick = listeJour;
+  if (versExo !== undefined) { $("back").onclick = accueil; $("back").textContent = "⬅️ Accueil"; }
   $("txt").oninput = e => store.set("brouillon|" + cle + "|" + m, e.target.value);
   $("go").onclick = () => {
     const t = $("txt").value.trim();
