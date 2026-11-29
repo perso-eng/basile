@@ -339,7 +339,7 @@ function pcCards(s, k){
     shown = !shown;
     $("flip").querySelector(".fb").hidden = !shown; $("flip").querySelector(".fh").hidden = shown;
     $("flip").classList.toggle("on", shown);
-    if (shown) speak(plainTxt(front) + ". " + plainTxt(back));
+    if (shown) speakPC(plainTxt(front) + ". " + plainTxt(back));
   };
   $("prev").onclick = () => pcCards(s, k - 1);
   $("nxt").onclick = () => { if (!last) return pcCards(s, k + 1); pcSeenSet("c" + s); pcMatch(); };
@@ -366,7 +366,7 @@ function askPC(){
     animate(ok, w.two ? (i ? 110 : -110) : [-110,0,110][i]);
     if (!ok) requeue(item);
     result(ok ? "ok" : "no", ok ? "" : NOTE_NO, w.a, w.mem, "", w.rule, false);
-    speak(w.say);
+    speakPC(w.say);
   });
 }
 
@@ -481,7 +481,7 @@ function dsCards(k){
     shown = !shown;
     $("flip").querySelector(".fb").hidden = !shown; $("flip").querySelector(".fh").hidden = shown;
     $("flip").classList.toggle("on", shown);
-    if (shown) speak(plainTxt(front) + ". " + plainTxt(back));
+    if (shown) speakPC(plainTxt(front) + ". " + plainTxt(back));
   };
   $("prev").onclick = () => dsCards(k - 1);
   $("nxt").onclick = () => last ? dsMatch() : dsCards(k + 1);
@@ -514,7 +514,7 @@ function dsAsk(){
     dsCntSet(K);
     animate(ok, w.two ? (i ? 110 : -110) : [-110, 0, 110][i]);
     result(ok ? "ok" : "no", ok ? "" : NOTE_NO, w.a, esc(w.ask), "", w.rule, false);
-    speak(w.a);
+    speakPC(w.a);
     $("game").querySelector("button.next").onclick = () => { dsPos++; dsAsk(); };
   });
 }

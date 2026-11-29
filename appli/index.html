@@ -1,7 +1,8 @@
 <!doctype html><html><head><meta charset=utf8>
 <!-- This site is hosted on Netlify. Anyone can build and deploy a site
      like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=56e91937-ac83-43a7-a390-0aac441457e4
-     Netlify hosting facts for this site: static/SSR served via Netlify Edge. --><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. --><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.say{display:none!important}
+</style></head><body>
 <title>Tirs au but</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -554,7 +555,9 @@ function unlockVoice(){
     speechSynthesis.speak(u);
   } catch(e){}
 }
-function speak(text){
+/* Pas de voix en anglais ni en espagnol (décision de Margaux, dimanche 29 novembre 2026). La voix reste en physique-chimie. */
+function speak(text){ }
+function speakPC(text){
   try{
     if(!window.speechSynthesis) return;
     if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
@@ -1087,12 +1090,12 @@ function pickItems(c, toEn){
 }
 
 </script>
-<script src="anglais.js?v=28nov2"></script>
-<script src="espagnol.js?v=28nov2"></script>
-<script src="maths.js?v=28nov2"></script>
-<script src="francais.js?v=28nov2"></script>
-<script src="physique.js?v=28nov2"></script>
-<script src="site.js?v=28nov2"></script>
+<script src="anglais.js?v=29nov"></script>
+<script src="espagnol.js?v=29nov"></script>
+<script src="maths.js?v=29nov"></script>
+<script src="francais.js?v=29nov"></script>
+<script src="physique.js?v=29nov"></script>
+<script src="site.js?v=29nov"></script>
 <script>
 pickTheme();
 applyKit();
