@@ -87,10 +87,10 @@ function accueil2(){
     (EMPLOI_DU_TEMPS[dd.getDay()] || []).filter(m => JOURS[dernier].matieres[m]).forEach(m =>
       (jourLibre ? rattrapage : taches).push({k: dernier, m, em: "🧠", txt: "J'écris ce que j'ai retenu · " + m, sous: "Cours de " + nomJour(dernier) + " · 5 min", fait: store.get("envoye|" + dernier + "|" + m) === "1"}));
   }
-  jours.slice().reverse().forEach(k => {
-    const mm = JOURS[k].matieres.Maths;
-    (mm && mm.exos || []).forEach(x => taches.push({k, m: "Maths", em: "✏️", txt: x.titre, sous: "Maths · cours de " + nomJour(k) + " · 20 min environ", fait: store.get("envoye|" + k + "|" + x.id) === "1", exo: x.id}));
-  });
+  jours.slice().reverse().forEach(k => Object.keys(JOURS[k].matieres).forEach(m => {
+    const mm = JOURS[k].matieres[m];
+    (mm && mm.exos || []).forEach(x => taches.push({k, m, em: "✏️", txt: x.titre, sous: m + " · cours de " + nomJour(k) + " · 20 min environ", fait: store.get("envoye|" + k + "|" + x.id) === "1", exo: x.id}));
+  }));
   const nb = taches.filter(t => t.fait).length;
   const pct = taches.length ? Math.round(nb * 100 / taches.length) : 100;
   $("app").innerHTML = `<div class="list">
@@ -128,7 +128,7 @@ function listeJour(){
 function exoCle(x, i){ return "exo|" + cle + "|" + x.id + "|" + i; }
 function exoHtml(x){
   let n = 0;
-  return `<div class="exo"><h4>📐 ${esc(x.titre)}</h4><div class="enonce">${x.enonce}</div>
+  return `<div class="exo"><h4>✏️ ${esc(x.titre)}</h4><div class="enonce">${x.enonce}</div>
     ${x.aide ? `<div class="aide">${x.aide}</div>` : ""}
     ${x.video ? `<p>🆘 Si ça coince : <a class="vid" href="${esc(x.video.url)}" target="_blank" rel="noopener">▶️ ${esc(x.video.titre)}</a></p>` : ""}
     ${x.questions.map(q => `<p class="q">${esc(q.q)}</p>` + q.cases.map(c => { const i = n++;

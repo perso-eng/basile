@@ -137,5 +137,100 @@ const JOURS = {
     "seance": 5
    }
   }
+ },
+ "2026-11-30": {
+ "etat": "ok",
+ "matieres": {
+  "Français": {
+   "sujet": "Conjugaison · les temps, les modes et les voix (livre p. 304-305)",
+   "video": {
+    "titre": "Distinguer temps et modes",
+    "url": "https://www.schoolmouv.fr/cours/les-modes-verbaux/"
+   },
+   "exos": [
+    {
+     "id": "f3p305",
+     "video": {
+      "titre": "Distinguer temps et modes",
+      "url": "https://www.schoolmouv.fr/cours/les-modes-verbaux/"
+     },
+     "titre": "Exercice 3 p. 305 · Les temps, les modes et les voix",
+     "enonce": "Complétez les phrases suivantes à l'aide de la leçon.",
+     "aide": "Pour m'aider : la leçon p. 304.<br><b>Modes personnels</b> (le verbe varie selon la personne) : indicatif, subjonctif, impératif.<br><b>Modes impersonnels</b> (le verbe ne varie pas selon la personne) : infinitif, participe.<br><b>Indicatif</b> · simples : présent, imparfait, passé simple, futur simple, cond. présent · composés : passé composé, plus-que-parfait, passé antérieur, futur antérieur, cond. passé.<br><b>Subjonctif</b> · présent, imparfait, passé, plus-que-parfait.<br><b>Impératif, infinitif, participe</b> · présent, passé.<br><b>Mode indicatif</b> (manger) : je mange → j'ai mangé · je mangerai → j'aurai mangé · je mangeais → j'avais mangé · je mangeai → j'eus mangé.<br><b>Voix</b> · active : le sujet fait l'action · passive : le sujet subit l'action · pronominale : le sujet fait et subit l'action.",
+     "questions": [
+      {
+       "q": "1. Quand on analyse un verbe, on précise son ……, son …… et sa ……",
+       "cases": [
+        "Mot n° 1",
+        "Mot n° 2",
+        "Mot n° 3"
+       ]
+      },
+      {
+       "q": "2. Aux modes ……, la forme du verbe est la même quelle que soit la personne.",
+       "cases": [
+        "Ma réponse"
+       ]
+      },
+      {
+       "q": "3. Parmi les formes verbales suivantes, celles qui sont conjuguées à un mode personnel sont : ……. a) Elle a dessiné. b) Que nous dessinions. c) Dessinant. d) Dessine. e) Avoir dessiné.",
+       "cases": [
+        "Ma réponse"
+       ]
+      },
+      {
+       "q": "4. Le mode …… comporte dix temps et le mode …… comporte quatre temps.",
+       "cases": [
+        "Mot n° 1",
+        "Mot n° 2"
+       ]
+      },
+      {
+       "q": "5. Les modes impératif, …… et …… ont deux temps : le …… (temps simple) et le passé (temps ……).",
+       "cases": [
+        "Mot n° 1",
+        "Mot n° 2",
+        "Mot n° 3",
+        "Mot n° 4"
+       ]
+      },
+      {
+       "q": "6. Les cinq temps simples de l'indicatif sont ……",
+       "cases": [
+        "Ma réponse"
+       ]
+      },
+      {
+       "q": "7. Un temps composé (ex. : a pris) comporte deux éléments : l' …… et le ……",
+       "cases": [
+        "Mot n° 1",
+        "Mot n° 2"
+       ]
+      },
+      {
+       "q": "8. Pour conjuguer au passé composé, je mets l'auxiliaire au …… ; pour conjuguer au passé antérieur, je mets l'auxiliaire au ……",
+       "cases": [
+        "Mot n° 1",
+        "Mot n° 2"
+       ]
+      },
+      {
+       "q": "9. Pour conjuguer à l'infinitif passé, je mets l'auxiliaire à ……",
+       "cases": [
+        "Ma réponse"
+       ]
+      },
+      {
+       "q": "10. La souris est mangée par le chat. Dans cette phrase, le verbe est conjugué à la voix …… et au …… (temps).",
+       "cases": [
+        "Mot n° 1",
+        "Mot n° 2"
+       ]
+      }
+     ]
+    }
+   ]
+  }
  }
+}
 };
