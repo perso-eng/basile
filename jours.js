@@ -249,3 +249,8 @@ const JOURS = {
  }
 }
 };
+
+/* Notes de Margaux affichées en haut de l'accueil (retirer la ligne quand c'est fini) */
+const NOTES = [
+ "Avancer sur le DM de SVT"
+];

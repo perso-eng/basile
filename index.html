@@ -94,6 +94,7 @@ function accueil2(){
   const nb = taches.filter(t => t.fait).length;
   const pct = taches.length ? Math.round(nb * 100 / taches.length) : 100;
   $("app").innerHTML = `<div class="list">
+    ${(typeof NOTES !== "undefined" ? NOTES : []).map(n => `<div class="msg">📌 ${esc(n)}</div>`).join("")}
     <h3>📋 À faire · ${nb} sur ${taches.length}</h3>
     <div class="barre"><div style="width:${pct}%"></div></div>
     ${taches.length && nb === taches.length ? `<div class="msg">🏆 Tout est fait. Bravo ! Maintenant, c'est toi qui choisis 👇</div>` : ""}
