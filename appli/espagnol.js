@@ -192,3 +192,13 @@ function askFade(){
   };
   setTimeout(() => { try { ins[0].focus({preventScroll:true}); } catch(e){} }, 50);
 }
+
+/* ===== ESPAGNOL · Unidad 3 « A lo cubano » · Paso 1 « Rutinas » (livre p. 68, courriel de Luis, cours CE3 du lundi 30 novembre 2026) ===== */
+const R_ES12 = "Le courriel de Luis raconte sa journée au <b>présent</b> : me levanto, desayuno, me lavo…<br><b>soler</b> + infinitif = avoir l'habitude de.";
+const ES12 = [["el correo electrónico","l'e-mail"],["me levanto temprano","je me lève tôt"],["desayuno","je prends mon petit-déjeuner"],
+  ["me lavo","je me lave"],["me pongo el uniforme","je mets l'uniforme"],["el cole","l'école"],["las clases","les cours"],
+  ["la bandera","le drapeau"],["el himno nacional","l'hymne national"],["la escuela de boxeo","l'école de boxe"]]
+  .map(([en, fr]) => ({en, fr, rule:R_ES12}));
+PER_THEME.es12 = [["choose",false],["choose",true],["write",false],["write",true]];
+SUBJECTS.es.themes.push("es12");
+CATS.es12 = {list:ES12, lang:"es", label:"Espagnol · la journée de Luis (Cuba)", sub:"Espagnol · Unidad 3 · Rutinas"};

@@ -85,11 +85,11 @@ function accueil2(){
   if (dernier) {
     const dd = new Date(dernier + "T12:00:00");
     (EMPLOI_DU_TEMPS[dd.getDay()] || []).filter(m => JOURS[dernier].matieres[m]).forEach(m =>
-      (jourLibre ? rattrapage : taches).push({k: dernier, m, em: "🧠", txt: "J'écris ce que j'ai retenu · " + m, sous: "Cours de " + nomJour(dernier) + " · 5 min", fait: store.get("envoye|" + dernier + "|" + m) === "1"}));
+      (jourLibre ? rattrapage : taches).push({k: dernier, m, em: "🧠", txt: "J'écris ce que j'ai retenu · " + m, sous: (dernier === CLE_JOUR ? "Cours d'aujourd'hui" : "Cours de " + nomJour(dernier)) + " · 5 min", fait: store.get("envoye|" + dernier + "|" + m) === "1"}));
   }
   jours.slice().reverse().forEach(k => Object.keys(JOURS[k].matieres).forEach(m => {
     const mm = JOURS[k].matieres[m];
-    (mm && mm.exos || []).forEach(x => taches.push({k, m, em: "✏️", txt: x.titre, sous: m + " · cours de " + nomJour(k) + " · 20 min environ", fait: store.get("envoye|" + k + "|" + x.id) === "1", exo: x.id}));
+    (mm && mm.exos || []).forEach(x => taches.push({k, m, em: "✏️", txt: x.titre, sous: m + " · " + (k === CLE_JOUR ? "cours d'aujourd'hui" : "cours de " + nomJour(k)) + " · 20 min environ", fait: store.get("envoye|" + k + "|" + x.id) === "1", exo: x.id}));
   }));
   const nb = taches.filter(t => t.fait).length;
   const pct = taches.length ? Math.round(nb * 100 / taches.length) : 100;

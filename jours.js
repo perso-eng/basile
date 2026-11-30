@@ -141,6 +141,21 @@ const JOURS = {
  "2026-11-30": {
  "etat": "ok",
  "matieres": {
+  "Espagnol": {
+   "sujet": "Unidad 3 · A lo cubano · Paso 1 « Rutinas » : le courriel de Luis (livre p. 66 à 68)"
+  },
+  "Anglais": {
+   "sujet": "Chapitre 3 · The Food Truck Project : décrire la « Manhattan and Brooklyn Food Map » (goûts et textures) + past simple ou present perfect (for, since, how long)",
+   "videos": [
+    {"titre": "Le present perfect", "url": "https://www.schoolmouv.fr/cours/present-perfect-anglais/cours-video"}
+   ]
+  },
+  "SVT": {
+   "sujet": "Chapitre 4 · Comment sont approvisionnés les organes des végétaux ? (activité 3)",
+   "videos": [
+    {"titre": "Nutrition et organisation des plantes", "url": "https://www.schoolmouv.fr/cours/nutrition-et-organisation-des-plantes/cours-video"}
+   ]
+  },
   "Français": {
    "sujet": "Conjugaison · les temps, les modes et les voix (livre p. 304-305)",
    "video": {

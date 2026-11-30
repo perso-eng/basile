@@ -414,3 +414,32 @@ Object.assign(CATS, {
   t21:{list:T21, gap:true, hint:0, pick2:["on","in","at"], dirFixed:true, label:"on / in / at", sub:"Anglais · on, in, at"},
   t22:{list:T22, gap:true, hint:2, dirFixed:true, label:"excited ou exciting (-ed / -ing)", sub:"Anglais · -ed ou -ing"}
 });
+
+/* ===== CHAPITRE 3 · The Food Truck Project (cours CA3 du lundi 30 novembre 2026 · notes de la prof) ===== */
+/* Thème 23 · Décrire un plat : goûts et textures (Manhattan and Brooklyn Food Map) */
+const R23 = "Pour décrire un plat : <b>tasty</b>, <b>spicy</b>, <b>sweet</b>, <b>crunchy</b>…<br>Attention : <b>kitchen</b> = la pièce · <b>cuisine</b> = la gastronomie.";
+const T23 = [["tasty","savoureux"],["spicy","épicé"],["hot","chaud"],["cold","froid"],["sweet","sucré"],["bitter","amer"],
+  ["salty / savoury","salé"],["sour","acidulé"],["crunchy","croquant"],["crispy","croustillant"],["bland","fade"],["juicy","juteux"],
+  ["fresh","frais"],["healthy","sain"],["tender","tendre"],["delicious / yummy","délicieux"],["disgusting / gross","dégoûtant"],
+  ["ripe","mûr"],["creamy","crémeux"],["sticky","collant"],["greasy","gras"],["edible","comestible"],["junk food","la malbouffe"],
+  ["a kitchen","une cuisine (la pièce)"],["cuisine","la gastronomie"],["a skyscraper","un gratte-ciel"]]
+  .map(([en, fr]) => ({en, fr, rule:R23}));
+/* Thème 24 · Past simple ou present perfect ? (phrases de la prof) */
+const R24 = "<b>Past simple</b> : action terminée dans le passé · mots-repères <b>yesterday</b>, <b>last</b>, <b>ago</b>, une date (<b>in 2009</b>) → I <b>watched</b>.<br><b>Present perfect</b> = <b>have / has</b> + participe passé · mots-repères <b>for</b>, <b>since</b> (depuis) → I <b>have lived</b>.";
+const T24 = [
+  ["Hier, j'ai regardé la télé.","Yesterday I [watched] TV.","watched","have watched","watch"],
+  ["Je suis professeur depuis 20 ans.","I [have been] a teacher for 20 years.","was","have been","be"],
+  ["J'habite en Angleterre depuis 10 ans.","I [have lived] in England for 10 years.","lived","have lived","live"],
+  ["Je connais Lévie depuis 2 ans.","I [have known] Lévie for 2 years.","knew","have known","know"],
+  ["Il habite à Paris depuis 2014.","He [has lived] in Paris since 2014.","lived","has lived","live"],
+  ["J'ai voyagé aux États-Unis en 2009.","I [travelled] in the USA in 2009.","travelled","have travelled","travel"],
+  ["Nous travaillons depuis 30 minutes.","We [have worked] for 30 minutes.","worked","have worked","work"]
+].map(([fr, en, ps, pp, b]) => G(fr, en, [], R24, {pick:gapOf(en), pick2:[ps, pp], base:b}));
+EN_NOW.push("t23","t24");
+SUBJECTS.en.themes.push("t23","t24");
+PER_THEME.t23 = [["choose",false],["choose",true],["write",false],["write",true]];
+PER_THEME.t24 = [["choose",true],["write",true]];
+Object.assign(CATS, {
+  t23:{list:T23, label:"Décrire un plat (goûts)", sub:"Anglais · goûts et textures"},
+  t24:{list:T24, gap:true, hint:0, dirFixed:true, label:"Past simple ou present perfect", sub:"Anglais · past simple ou present perfect"}
+});
