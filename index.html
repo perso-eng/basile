@@ -77,16 +77,11 @@ function accueil(){ cle = CLE_JOUR; accueil2(); }
 function accueil2(){
   const jours = Object.keys(JOURS).filter(k => k <= CLE_JOUR && JOURS[k].etat === "ok").sort().reverse().slice(0, 5);
   const nomJour = k => { const dd = new Date(k + "T12:00:00"); return k === CLE_JOUR ? "aujourd'hui" : NOMS_J[dd.getDay()] + " " + dd.getDate(); };
-  /* 1) Obligatoire : ce que j'ai retenu du dernier jour de cours + les exercices de maths pas encore envoyés */
+  /* 1) Obligatoire : les exercices pas encore envoyés */
   const taches = [];
   const dernier = jours[0];
   const jourLibre = !(EMPLOI_DU_TEMPS[d.getDay()] || []).length; /* mercredi, samedi, dimanche : pas de cours */
   const rattrapage = [];
-  if (dernier) {
-    const dd = new Date(dernier + "T12:00:00");
-    (EMPLOI_DU_TEMPS[dd.getDay()] || []).filter(m => JOURS[dernier].matieres[m]).forEach(m =>
-      (jourLibre ? rattrapage : taches).push({k: dernier, m, em: "🧠", txt: "J'écris ce que j'ai retenu · " + m, sous: (dernier === CLE_JOUR ? "Cours d'aujourd'hui" : "Cours de " + nomJour(dernier)) + " · 5 min", fait: store.get("envoye|" + dernier + "|" + m) === "1"}));
-  }
   jours.slice().reverse().forEach(k => Object.keys(JOURS[k].matieres).forEach(m => {
     const mm = JOURS[k].matieres[m];
     (mm && mm.exos || []).forEach(x => taches.push({k, m, em: "✏️", txt: x.titre, sous: m + " · " + (k === CLE_JOUR ? "cours d'aujourd'hui" : "cours de " + nomJour(k)) + " · 20 min environ", fait: store.get("envoye|" + k + "|" + x.id) === "1", exo: x.id}));
@@ -119,7 +114,7 @@ function listeJour(){
     const s = (j.matieres[m] || {}).sujet;
     return `<button class="mat" data-m="${esc(m)}"><span class="em">${EMOJI[m]||"📘"}</span>
       <span><span class="nom">${esc(m)}</span><br><span class="suj">${esc(s || "Sujet du cours pas encore lu")}</span></span>
-      ${envoye(m) ? '<span class="ok">✅ J\'ai retenu</span>' : ''}</button>`;
+      </button>`;
   }).join("") + `</div>`;
   $("backH").onclick = accueil;
   document.querySelectorAll(".mat[data-m]").forEach(b => b.onclick = () => matiere(b.dataset.m));
@@ -155,11 +150,6 @@ function matiere(m, versExo){
     <button class="back" id="back">⬅️ Mes matières</button>
     <h2>${EMOJI[m]||"📘"} ${esc(m)}</h2>
     <p class="sub">${esc(info.sujet || "Sujet du cours pas encore lu")}</p>
-    <div class="card"><h3>🧠 Ce que j'ai retenu</h3>
-      <p class="none">J'écris de mémoire, sans regarder le cours. Quelques lignes suffisent.</p>
-      <textarea id="txt">${esc(brouillon)}</textarea>
-      <button class="go" id="go">📤 Enregistrer</button>
-      <div class="state" id="st">${envoye(m) ? "✅ Déjà enregistré aujourd'hui. Tu peux compléter et renvoyer." : ""}</div></div>
     <div class="card"><h3>🎬 La vidéo</h3>
       ${(() => { const vs = info.videos || (info.video ? [info.video] : []);
         return vs.length ? vs.map(v => `<a class="vid" href="${esc(v.url)}" target="_blank" rel="noopener">▶️ ${esc(v.titre)}</a>`).join("<br>") : '<p class="none">Pas de vidéo pour ce cours.</p>'; })()}</div>
@@ -171,14 +161,6 @@ function matiere(m, versExo){
   if (versExo && $("go_" + versExo)) $("go_" + versExo).closest(".exo").scrollIntoView();
   $("back").onclick = listeJour;
   if (versExo !== undefined) { $("back").onclick = accueil; $("back").textContent = "⬅️ Accueil"; }
-  $("txt").oninput = e => store.set("brouillon|" + cle + "|" + m, e.target.value);
-  $("go").onclick = () => {
-    const t = $("txt").value.trim();
-    if (!t) { $("st").textContent = "✍️ Écris d'abord quelques mots."; return; }
-    envoyer([{ jour: jourTxt, type: "J'ai retenu", matiere: m, reponse: t }]);
-    store.set("envoye|" + cle + "|" + m, "1");
-    $("st").textContent = "✅ Enregistré ! Bravo.";
-  };
 }
 document.addEventListener("click", e => {
   const a = e.target.closest && e.target.closest('a.vid[target="_blank"]'); if (!a) return;
