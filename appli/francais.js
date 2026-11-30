@@ -111,7 +111,7 @@ function faHome(){
   const block = L => { const R = FR_LESSONS[L], K = faCntGet(R.store);
     return `<div class="pcsub" style="margin-top:4px"><b>${R.title}</b></div><div class="pcrows">` + R.steps.map((S, i) => `<button type="button" class="pcrow" data-fa="${L}:${i}"><span class="pcst">${K.m[i] ? "✅" : "▶️"}</span>
       <span class="pct">${(i+1) + ". " + S.title}</span><span class="pcn">${S.rev ? "" : (K.l[i] ? "📘✅ · " : "📘 · ")}${maPl(K.m[i] || 0, "match")}</span></button>`).join("") + `</div>`; };
-  $("game").innerHTML = `<div class="setup pc"><h2>🇫🇷 FRANÇAIS</h2>${block("tmv")}${block("pas")}${block("pro")}${block("adv")}
+  $("game").innerHTML = `<div class="setup pc"><h2>🇫🇷 FRANÇAIS</h2>${block("tmv")}
       <button class="dir" type="button" id="faback">↩️ Changer de matière</button></div>`;
   document.querySelectorAll("[data-fa]").forEach(b => b.onclick = () => { const [L, i] = b.dataset.fa.split(":"); faL = L; faSeance(+i); });
   $("faback").onclick = setup;
