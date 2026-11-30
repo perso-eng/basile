@@ -111,7 +111,7 @@ function faHome(){
   const block = L => { const R = FR_LESSONS[L], K = faCntGet(R.store);
     return `<div class="pcsub" style="margin-top:4px"><b>${R.title}</b></div><div class="pcrows">` + R.steps.map((S, i) => `<button type="button" class="pcrow" data-fa="${L}:${i}"><span class="pcst">${K.m[i] ? "✅" : "▶️"}</span>
       <span class="pct">${(i+1) + ". " + S.title}</span><span class="pcn">${S.rev ? "" : (K.l[i] ? "📘✅ · " : "📘 · ")}${maPl(K.m[i] || 0, "match")}</span></button>`).join("") + `</div>`; };
-  $("game").innerHTML = `<div class="setup pc"><h2>🇫🇷 FRANÇAIS</h2>${block("pas")}${block("pro")}${block("adv")}
+  $("game").innerHTML = `<div class="setup pc"><h2>🇫🇷 FRANÇAIS</h2>${block("tmv")}${block("pas")}${block("pro")}${block("adv")}
       <button class="dir" type="button" id="faback">↩️ Changer de matière</button></div>`;
   document.querySelectorAll("[data-fa]").forEach(b => b.onclick = () => { const [L, i] = b.dataset.fa.split(":"); faL = L; faSeance(+i); });
   $("faback").onclick = setup;
@@ -130,7 +130,7 @@ let faQ = [], faPos = 0, faS = 0;
 function faMatch(s){
   faS = s;
   const S = FLS().steps[s], items = FLS().items;
-  faQ = shuffle(S.rev ? items : items.filter(x => x.s === s)).slice(0, 10).map(w => ({w}));
+  faQ = (S.all ? items.filter(x => x.s === s) : shuffle(S.rev ? items : items.filter(x => x.s === s)).slice(0, 10)).map(w => { if (!w.opts) return {w}; const o = shuffle(w.opts.slice()); return {w:{...w, opts:o, a:o.indexOf(w.opts[w.a])}}; });
   faPos = 0; faAsk();
 }
 function faAsk(){
@@ -139,7 +139,7 @@ function faAsk(){
   const St = FLS().steps;
   $("sub").textContent = "Français · " + FLS().title.toLowerCase() + " · " + (St[faS].rev ? "révision" : "séance " + (faS + 1));
   if (faPos >= faQ.length) return faEnd();
-  const item = faQ[faPos], w = item.w, S = St[w.s], opts = S.opts, two = opts.length === 2, many = opts.length > 5;
+  const item = faQ[faPos], w = item.w, S = St[w.s], opts = w.opts || S.opts, two = opts.length === 2, many = opts.length > 5;
   const box = two ? ' style="flex-direction:row"' : many ? ' style="display:grid;grid-template-columns:1fr 1fr;gap:8px"' : "";
   const bst = two ? "flex:1;min-height:72px;font-size:21px" : many ? "min-height:50px;font-size:17px;padding:6px" : "min-height:46px;font-size:17px;padding:6px";
   $("game").innerHTML = `<div class="card"><div class="ask">${S.ask}</div><div class="sent">${w.q.replace("<b>", '<b style="color:#d4343f">')}</div></div>
@@ -239,3 +239,32 @@ const FV_STEPS = [
  {title:"Révision", rev:true}
 ];
 FR_LESSONS.pas = {title:"La voix passive et le complément d'agent", store:"fvCnt", items:FV_ITEMS, steps:FV_STEPS, bil:"FRANÇAIS · LA VOIX PASSIVE"};
+
+
+/* ===== FRANÇAIS · Conjugaison « Les temps, les modes et les voix » (livre p. 304-305) =====
+   Ex. 3 p. 305, énoncés recopiés mot pour mot (un écran par phrase). Leçon = livre p. 304 + fiche « Mode INDICATIF » de Margaux. */
+const FT_B = "<b style=\"color:#d4343f\">……</b>";
+const FT_ITEMS = [
+ ["Quand on analyse un verbe, on précise son "+FT_B+", son "+FT_B+" et sa "+FT_B+".", ["mode · temps · voix","groupe · temps · personne","sujet · temps · forme","mode · groupe · personne"], 0, "On précise son <b>mode</b>, son <b>temps</b> et sa <b>voix</b>."],
+ ["Aux modes "+FT_B+", la forme du verbe est la même quelle que soit la personne.", ["personnels","impersonnels"], 1, "Modes <b>impersonnels</b> (infinitif, participe) : le verbe ne varie pas selon la personne."],
+ ["Parmi les formes verbales suivantes, celles qui sont conjuguées à un mode personnel sont : "+FT_B+".<br><i>a) Elle a dessiné. b) Que nous dessinions. c) Dessinant. d) Dessine. e) Avoir dessiné.</i>", ["a, b et d","a, c et e","b et d","c et e"], 0, "a) indicatif · b) subjonctif · d) impératif → modes personnels.<br>c) participe · e) infinitif → modes impersonnels."],
+ ["Le mode "+FT_B+" comporte dix temps et le mode "+FT_B+" comporte quatre temps.", ["indicatif · subjonctif","subjonctif · indicatif","indicatif · impératif","impératif · participe"], 0, "Indicatif : 5 temps simples + 5 temps composés = 10.<br>Subjonctif : présent, imparfait, passé, plus-que-parfait = 4."],
+ ["Les modes impératif, "+FT_B+" et "+FT_B+" ont deux temps : le "+FT_B+" (temps simple) et le passé (temps "+FT_B+").", ["infinitif · participe · présent · composé","indicatif · subjonctif · présent · simple","infinitif · participe · futur · composé","subjonctif · infinitif · présent · simple"], 0, "Impératif, <b>infinitif</b> et <b>participe</b> : le <b>présent</b> (temps simple) et le passé (temps <b>composé</b>)."],
+ ["Les cinq temps simples de l'indicatif sont "+FT_B+".", ["présent, imparfait, passé simple, futur simple, conditionnel présent","présent, passé composé, imparfait, futur simple, plus-que-parfait","présent, imparfait, passé simple, futur simple, futur antérieur","présent, imparfait, plus-que-parfait, passé simple, futur simple"], 0, "Temps simples = un seul mot : présent, imparfait, passé simple, futur simple, conditionnel présent."],
+ ["Un temps composé (ex. : <i>a pris</i>) comporte deux éléments : l'"+FT_B+" et le "+FT_B+".", ["auxiliaire · participe passé","auxiliaire · participe présent","infinitif · participe passé","auxiliaire · infinitif"], 0, "<i>a</i> = l'<b>auxiliaire</b> · <i>pris</i> = le <b>participe passé</b>."],
+ ["Pour conjuguer au passé composé, je mets l'auxiliaire au "+FT_B+" ; pour conjuguer au passé antérieur, je mets l'auxiliaire au "+FT_B+".", ["présent · passé simple","imparfait · passé simple","présent · imparfait","passé composé · passé antérieur"], 0, "Passé composé : j'<b>ai</b> mangé (présent).<br>Passé antérieur : j'<b>eus</b> mangé (passé simple)."],
+ ["Pour conjuguer à l'infinitif passé, je mets l'auxiliaire à "+FT_B+".", ["l'infinitif présent","l'indicatif présent","l'impératif présent","l'imparfait"], 0, "Infinitif passé : <b>avoir</b> dessiné → <i>avoir</i> est à l'infinitif présent."],
+ ["<i>La souris est mangée par le chat.</i> Dans cette phrase, le verbe est conjugué à la voix "+FT_B+" et au "+FT_B+" (temps).", ["passive · présent","active · présent","passive · passé composé","pronominale · présent"], 0, "Le sujet <i>la souris</i> subit l'action → voix <b>passive</b>. <i>est</i> est au présent → <b>présent</b>.<br>Voix active : Le chat mange la souris."]
+].map(([q, opts, a, why]) => ({s:0, q, opts, a, why, src:"livre ex. 3 p. 305"}));
+const FT_STEPS = [
+ {title:"Ex. 3 p. 305 · Compléter avec la leçon", ask:"Je complète la phrase :", all:true,
+  lecon:`<div class="manot"><b>Les modes</b><br>• Modes <b>personnels</b> (le verbe varie selon la personne) : <b>indicatif</b> (réalité, certitude), <b>subjonctif</b> (fait non réalisé, avis, souhait), <b>impératif</b> (ordre, interdiction, conseil).<br>• Modes <b>impersonnels</b> (le verbe ne varie pas selon la personne) : <b>infinitif</b>, <b>participe</b>.</div>
+   <div class="manot"><b>Les temps</b> · temps <b>simples</b> (un seul mot) et temps <b>composés</b> (deux mots).</div>
+   <table class="matab"><tr><td><b>Indicatif</b> · simples</td><td>présent · imparfait · passé simple · futur simple · conditionnel présent</td></tr>
+   <tr><td><b>Indicatif</b> · composés</td><td>passé composé · plus-que-parfait · passé antérieur · futur antérieur · conditionnel passé</td></tr>
+   <tr><td><b>Subjonctif</b></td><td>présent · imparfait · passé · plus-que-parfait</td></tr>
+   <tr><td><b>Impératif · Infinitif · Participe</b></td><td>présent (simple) · passé (composé)</td></tr></table>
+   <div class="manot"><b>Mode indicatif</b> (manger)<br>Présent · je mange → Passé composé · j'ai mangé<br>Futur · je mangerai → Futur antérieur · j'aurai mangé<br>Imparfait · je mangeais → Plus-que-parfait · j'avais mangé<br>Passé simple · je mangeai → Passé antérieur · j'eus mangé</div>
+   <div class="manot"><b>Les voix</b> · <b>active</b> : le sujet fait l'action · <b>passive</b> : le sujet subit l'action · <b>pronominale</b> : le sujet fait et subit l'action.</div>`}
+];
+FR_LESSONS.tmv = {title:"Les temps, les modes et les voix", store:"ftCnt", items:FT_ITEMS, steps:FT_STEPS, bil:"FRANÇAIS · TEMPS, MODES ET VOIX"};
