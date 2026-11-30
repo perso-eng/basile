@@ -111,7 +111,7 @@ function faHome(){
   const block = L => { const R = FR_LESSONS[L], K = faCntGet(R.store);
     return `<div class="pcsub" style="margin-top:4px"><b>${R.title}</b></div><div class="pcrows">` + R.steps.map((S, i) => `<button type="button" class="pcrow" data-fa="${L}:${i}"><span class="pcst">${K.m[i] ? "✅" : "▶️"}</span>
       <span class="pct">${(i+1) + ". " + S.title}</span><span class="pcn">${S.rev ? "" : (K.l[i] ? "📘✅ · " : "📘 · ")}${maPl(K.m[i] || 0, "match")}</span></button>`).join("") + `</div>`; };
-  $("game").innerHTML = `<div class="setup pc"><h2>🇫🇷 FRANÇAIS</h2>${block("pas")}${block("pro")}${block("adv")}
+  $("game").innerHTML = `<div class="setup pc"><h2>🇫🇷 FRANÇAIS</h2>${block("tmv")}${block("pas")}${block("pro")}${block("adv")}
       <button class="dir" type="button" id="faback">↩️ Changer de matière</button></div>`;
   document.querySelectorAll("[data-fa]").forEach(b => b.onclick = () => { const [L, i] = b.dataset.fa.split(":"); faL = L; faSeance(+i); });
   $("faback").onclick = setup;
@@ -239,3 +239,36 @@ const FV_STEPS = [
  {title:"Révision", rev:true}
 ];
 FR_LESSONS.pas = {title:"La voix passive et le complément d'agent", store:"fvCnt", items:FV_ITEMS, steps:FV_STEPS, bil:"FRANÇAIS · LA VOIX PASSIVE"};
+
+
+/* ===== FRANÇAIS · Conjugaison « Les temps, les modes et les voix » (livre p. 304, cours du lundi 30 novembre 2026) =====
+   Uniquement les formes et définitions de la leçon (tableau du verbe manger). Rien d'inventé. Les phrases de l'ex. 3 p. 305 ne sont pas reprises. */
+const TM_O1 = ["mode personnel","mode impersonnel"];
+const TM_O2 = ["temps simple","temps composé"];
+const TM_O3 = ["présent","imparfait","passé simple","futur simple","passé composé","plus-que-parfait","passé antérieur","futur antérieur"];
+const TM_ITEMS = [
+ [0, "indicatif", 0, "Indicatif : le verbe change avec la personne (je mange, nous mangeons). Mode personnel.", "leçon"],
+ [0, "subjonctif", 0, "Subjonctif : le verbe change avec la personne. Mode personnel.", "leçon"],
+ [0, "impératif", 0, "Impératif : le verbe change avec la personne. Mode personnel.", "leçon"],
+ [0, "infinitif", 1, "Infinitif : le verbe ne change pas avec la personne. Mode impersonnel.", "leçon"],
+ [0, "participe", 1, "Participe : le verbe ne change pas avec la personne. Mode impersonnel.", "leçon"],
+ ...[["je mange",0,0],["je mangeais",0,1],["je mangeai",0,2],["je mangerai",0,3],["j'ai mangé",1,4],["j'avais mangé",1,5],["j'eus mangé",1,6],["j'aurai mangé",1,7]]
+   .flatMap(([f, c, t]) => [
+     [1, f, c, c ? "2 mots : l'auxiliaire + le participe passé. Temps composé." : "1 seul mot. Temps simple.", "leçon"],
+     [2, f, t, "« " + f + " » : " + TM_O3[t] + " de l'indicatif.", "leçon"]])
+].map(([s, q, a, why, src]) => ({s, q, a, why, src}));
+const TM_STEPS = [
+ {title:"Mode personnel ou impersonnel ?", ask:"Ce mode est un …", opts:TM_O1,
+  lecon:`<table class="matab"><tr><td><b>Modes personnels</b><br>le verbe change avec la personne</td><td>indicatif · subjonctif · impératif</td></tr>
+   <tr><td><b>Modes impersonnels</b><br>le verbe ne change pas</td><td>infinitif · participe</td></tr></table>`},
+ {title:"Temps simple ou temps composé ?", ask:"C'est un …", opts:TM_O2,
+  lecon:`<div class="manot"><b>Temps simple</b> = 1 mot · <i>je mange</i><br><b>Temps composé</b> = 2 mots : auxiliaire + participe passé · <i>j'ai mangé</i></div>`},
+ {title:"Quel temps de l'indicatif ?", ask:"Ce verbe est au …", opts:TM_O3,
+  lecon:`<table class="matab"><tr><td><b>Temps simples</b></td><td><b>Temps composés</b></td></tr>
+   <tr><td>présent · je mange</td><td>passé composé · j'ai mangé</td></tr>
+   <tr><td>imparfait · je mangeais</td><td>plus-que-parfait · j'avais mangé</td></tr>
+   <tr><td>passé simple · je mangeai</td><td>passé antérieur · j'eus mangé</td></tr>
+   <tr><td>futur simple · je mangerai</td><td>futur antérieur · j'aurai mangé</td></tr></table>`},
+ {title:"Révision", rev:true}
+];
+FR_LESSONS.tmv = {title:"Les temps et les modes", store:"ftmCnt", items:TM_ITEMS, steps:TM_STEPS, bil:"FRANÇAIS · LES TEMPS ET LES MODES"};
