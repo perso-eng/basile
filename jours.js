@@ -144,15 +144,15 @@ const JOURS = {
   "Français": {
    "sujet": "Conjugaison · les temps, les modes et les voix (livre p. 304-305)",
    "video": {
-    "titre": "Distinguer temps et modes",
-    "url": "https://www.schoolmouv.fr/cours/les-modes-verbaux/"
+    "titre": "La valeur des temps",
+    "url": "https://www.schoolmouv.fr/cours/la-valeur-des-temps-/cours-video"
    },
    "exos": [
     {
      "id": "f3p305",
      "video": {
-      "titre": "Distinguer temps et modes",
-      "url": "https://www.schoolmouv.fr/cours/les-modes-verbaux/"
+      "titre": "La valeur des temps",
+      "url": "https://www.schoolmouv.fr/cours/la-valeur-des-temps-/cours-video"
      },
      "titre": "Exercice 3 p. 305 · Les temps, les modes et les voix",
      "enonce": "Complétez les phrases suivantes à l'aide de la leçon.",
