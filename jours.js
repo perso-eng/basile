@@ -247,7 +247,157 @@ const JOURS = {
    ]
   }
  }
-}
+ },
+ "2026-12-01": {
+  "etat": "ok",
+  "matieres": {
+   "Français": {
+    "sujet": "Chapitre 4 · Le Cid entre amour, honneur et devoir ? (Corneille) : découvrir une pièce de théâtre du XVIIe siècle + conjugaison (les temps, les modes et les voix)",
+    "videos": [
+     {
+      "titre": "La tragi-comédie au XVIIe siècle : Le Cid, Corneille",
+      "url": "https://www.schoolmouv.fr/cours/la-tragi-comedie-au-xviie-siecle-le-cid-corneille/cours-video"
+     }
+    ]
+   },
+   "Physique-chimie": {
+    "sujet": "Chapitre 5 · La masse volumique : convertir (1 L = 1 dm³) et calculer une masse (m = ρ × V) · correction des exercices 13 et 17",
+    "videos": [
+     {
+      "titre": "La masse volumique",
+      "url": "https://www.schoolmouv.fr/cours/la-masse-volumique/cours-video"
+     }
+    ],
+    "seance": 5,
+    "exos": [
+     {
+      "id": "pc21",
+      "video": {
+       "titre": "La masse volumique",
+       "url": "https://www.schoolmouv.fr/cours/la-masse-volumique/cours-video"
+      },
+      "titre": "Exercice 21 · Un anneau en or (pour le vendredi 4 décembre)",
+      "enonce": "Déterminer la masse d'un objet.<br>Une bague est constituée d'un anneau d'or d'un volume de 0,24 cm³ et d'une pierre précieuse de 0,20 g. L'or utilisé en bijouterie possède une masse volumique de 16 500 g/L. Sarah veut trouver la masse totale de sa bague et de l'anneau seul.",
+      "aide": "Au tableau, la prof a écrit :<br>m = ρ × V<br>1 L = 1 dm³<br>1 L = 10 dL",
+      "questions": [
+       {
+        "q": "1. Convertis le volume de l'anneau en mL.",
+        "cases": [
+         "Ma réponse"
+        ]
+       },
+       {
+        "q": "2. Convertis la masse volumique de l'or en g/mL.",
+        "cases": [
+         "Ma réponse"
+        ]
+       },
+       {
+        "q": "3. Calcule la masse de l'anneau seul.",
+        "cases": [
+         "Mon calcul",
+         "Ma réponse"
+        ]
+       },
+       {
+        "q": "4. Calcule la masse totale de la bague.",
+        "cases": [
+         "Mon calcul",
+         "Ma réponse"
+        ]
+       },
+       {
+        "q": "5. Calcule le pourcentage de la masse totale que représente l'anneau vis-à-vis de la bague.",
+        "cases": [
+         "Mon calcul",
+         "Ma réponse"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "Espagnol": {
+    "sujet": "Unidad 3 · A lo cubano · Paso 1 « Rutinas » : le courriel de Luis (livre p. 68) · obligation personnelle (tener que + infinitif), verbes réfléchis, futur immédiat (ir a + infinitif)",
+    "videos": [
+     {
+      "titre": "L'obligation (leçon écrite)",
+      "url": "https://www.schoolmouv.fr/grammaire-espagnol/l-obligation-en-espagnol/lecon"
+     },
+     {
+      "titre": "Les verbes pronominaux (leçon écrite)",
+      "url": "https://www.schoolmouv.fr/grammaire-espagnol/les-verbes-pronominaux-en-espagnol/lecon"
+     }
+    ]
+   },
+   "Maths": {
+    "sujet": "Chapitre 3 · Multiplication et division de nombres rationnels · § 1 Multiplier deux fractions (correction des exercices 27 et 28)",
+    "videos": [
+     {
+      "titre": "Multiplier et diviser les nombres rationnels",
+      "url": "https://www.schoolmouv.fr/cours/additionner-soustraire-multiplier-et-diviser-les-nombres-rationnels/cours-video"
+     }
+    ],
+    "exos": [
+     {
+      "id": "m28",
+      "video": {
+       "titre": "Multiplier et diviser les nombres rationnels",
+       "url": "https://www.schoolmouv.fr/cours/additionner-soustraire-multiplier-et-diviser-les-nombres-rationnels/cours-video"
+      },
+      "titre": "Exercice 28 p. 66 · n° 2 et 6",
+      "enonce": "Calculer, en simplifiant au maximum.",
+      "aide": "Au tableau, la prof a écrit :<br>E = 9/4 × 7/18 = (9 × 7)/(4 × 18) = (9 × 7)/(4 × 2 × 9) = 7/8<br>H = −4/3 × 6/−8 = (−4 × 6)/(3 × (−8)) = −24/−24 = 1",
+      "questions": [
+       {
+        "q": "2. F = 2/9 × 5/8",
+        "cases": [
+         "F ="
+        ]
+       },
+       {
+        "q": "6. K = −9/2 × (−6)",
+        "cases": [
+         "K ="
+        ]
+       }
+      ]
+     },
+     {
+      "id": "m3c",
+      "video": {
+       "titre": "Multiplier et diviser les nombres rationnels",
+       "url": "https://www.schoolmouv.fr/cours/additionner-soustraire-multiplier-et-diviser-les-nombres-rationnels/cours-video"
+      },
+      "titre": "Exercice 3 (Cal.1 – Cal.4) · n° 1 et 2",
+      "enonce": "Compléter les égalités suivantes.",
+      "questions": [
+       {
+        "q": "1. 26/77 × 55/39 = (…… × 2 × 11 × ……) / (7 × …… × 13 × ……) = ……",
+        "cases": [
+         "En haut : 1er nombre qui manque",
+         "En haut : 2e nombre qui manque",
+         "En bas : 1er nombre qui manque",
+         "En bas : 2e nombre qui manque",
+         "Résultat"
+        ]
+       },
+       {
+        "q": "2. −20/15 × 25/28 = (4 × …… × 5 × ……) / (3 × …… × 7 × ……) = ……",
+        "cases": [
+         "En haut : 1er nombre qui manque",
+         "En haut : 2e nombre qui manque",
+         "En bas : 1er nombre qui manque",
+         "En bas : 2e nombre qui manque",
+         "Résultat"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
 };
 
 /* Notes de Margaux affichées en haut de l'accueil (retirer la ligne quand c'est fini) */

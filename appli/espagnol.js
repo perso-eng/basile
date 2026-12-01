@@ -202,3 +202,14 @@ const ES12 = [["el correo electrónico","l'e-mail"],["me levanto temprano","je m
 PER_THEME.es12 = [["choose",false],["choose",true],["write",false],["write",true]];
 SUBJECTS.es.themes.push("es12");
 CATS.es12 = {list:ES12, lang:"es", label:"Espagnol · la journée de Luis (Cuba)", sub:"Espagnol · Unidad 3 · Rutinas"};
+
+/* ===== ESPAGNOL · Unidad 3 · Paso 1 « Rutinas » : ce que la prof a souligné dans le courriel de Luis (livre p. 68, cours EE3 du mardi 1er décembre 2026)
+   Notes de la prof : Obligation personnelle (tener + que + inf.) · Verbos reflexivos (con pronombre reflexivo) · Futuro inmediato (IR + a + inf.) ===== */
+const R_ES13 = "<b>tener que</b> + infinitif = devoir (obligation personnelle).<br><b>ir a</b> + infinitif = aller faire (futur immédiat).<br>Verbe réfléchi : <b>me</b> levanto = je <b>me</b> lève.";
+const ES13 = [["tienes que saber","tu dois savoir"],["tienen que ir a trabajar","ils doivent aller travailler"],
+  ["me levanto","je me lève"],["me pongo el uniforme","je mets l'uniforme"],
+  ["te voy a llevar","je vais t'emmener"],["vamos a visitar","nous allons visiter"]]
+  .map(([en, fr]) => ({en, fr, rule:R_ES13}));
+PER_THEME.es13 = [["choose",false],["choose",true],["write",false],["write",true]];
+SUBJECTS.es.themes.push("es13");
+CATS.es13 = {list:ES13, lang:"es", label:"Espagnol · tener que, ir a, me levanto", sub:"Espagnol · Unidad 3 · le courriel de Luis"};
