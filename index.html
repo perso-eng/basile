@@ -62,6 +62,13 @@ const store = {
 };
 const envoye = m => store.get("envoye|" + cle + "|" + m) === "1";
 
+/* Vidéos (mercredi 2 décembre 2026) : une ligne « Vidéo ouverte » à chaque clic sur une vidéo */
+document.addEventListener("click", e => { try {
+  const a = e.target.closest("a.vid[href]"); if (!a || !/youtube|youtu\.be|schoolmouv|tube-sciences/i.test(a.href)) return;
+  const h = document.querySelector("#app h2"); const jour = new Date().toLocaleDateString("fr-FR", {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+  envoyer([{jour, type: "Vidéo ouverte", matiere: h ? h.textContent.replace(/^\S+\s/, "").trim() : "Accueil", reponse: a.textContent.replace(/^▶️\s*/, "").trim()}]);
+} catch(_){} }, true);
+
 function envoyer(rows){
   const f = document.createElement("form");
   f.method = "POST"; f.target = "sink"; f.action = URL_ENVOI; f.enctype = "text/plain";

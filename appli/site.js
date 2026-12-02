@@ -114,3 +114,19 @@ siteWrap("dsMatch", () => ["Physique-chimie", "Match · spécial DS"]);
 siteWrap("dsCards", () => ["Physique-chimie", "Cartes · spécial DS"]);
 ["finish", "maEnd", "faEnd", "dsEnd"].forEach(nom => { const f = window[nom]; window[nom] = function(){ siteFin(); return f.apply(this, arguments); }; });
 { const f = pcCntAdd; pcCntAdd = function(){ siteFin(); return f.apply(this, arguments); }; }
+
+/* ===== Vidéos (mercredi 2 décembre 2026) =====
+   Une ligne « Vidéo ouverte » dans le Google Sheets quand une vidéo s'affiche ou qu'un lien vidéo est cliqué. */
+function siteVideo(matiere, titre){ siteBeacon([{jour: siteJour(), type: "Vidéo ouverte", matiere, reponse: sitePlain(titre)}]); }
+(function(){
+  const w = (nom, info) => { const f = window[nom]; if (typeof f !== "function") return;
+    window[nom] = function(){ try { const [m, t] = info.apply(this, arguments); siteVideo(m, t); } catch(e){} return f.apply(this, arguments); }; };
+  w("maVideo", s => ["Maths", "Séance " + (s + 1) + " · " + (MA_STEPS[s].title || "")]);
+  w("pcVideo", s => ["Physique-chimie", "Étape " + (s + 1) + " · " + (PC_STEPS[s].title || "")]);
+  w("dsVideo", i => ["Physique-chimie", "Spécial DS · " + (DS_VIDS[i].t || "vidéo " + (i + 1))]);
+  document.addEventListener("click", e => { try {
+    const a = e.target.closest("a[href]"); if (!a || !/youtube|youtu\.be|schoolmouv|tube-sciences/i.test(a.href)) return;
+    const mat = (typeof m !== "undefined" && MAT_NOM[m]) ? MAT_NOM[m] : "Entraînement";
+    siteVideo(mat, a.textContent || a.href);
+  } catch(_){} }, true);
+})();
