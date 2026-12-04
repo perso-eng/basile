@@ -435,9 +435,75 @@ const JOURS = {
     ]
    }
   }
+ },
+ "2026-12-04": {
+  "etat": "ok",
+  "matieres": {
+   "SVT": {
+    "sujet": "Chapitre 4 · La nutrition des organes (suite) + correction du DM n° 1 de SVT",
+    "videos": [
+     {"titre": "Les besoins nutritifs des cellules et l'organisation des organes", "url": "https://www.schoolmouv.fr/cours/les-besoins-nutritifs-des-cellules-et-l-oganisation-des-organes-chez-les-etres-vivants/cours-video"}
+    ]
+   },
+   "Maths": {
+    "sujet": "Chapitre 3 · Multiplier deux fractions en simplifiant (correction de l'exercice 4) · prendre une fraction d'une quantité (correction de l'exercice 5 et du n° 1 de l'exercice 31)",
+    "videos": [{"titre": "Multiplier et diviser les nombres rationnels", "url": "https://www.schoolmouv.fr/cours/additionner-soustraire-multiplier-et-diviser-les-nombres-rationnels/cours-video"}, {"titre": "Prendre une fraction d'un nombre", "url": "https://www.schoolmouv.fr/cours/prendre-une-fraction-d-un-nombre/cours-video"}],
+    "exos": [
+     {
+      "id": "m4d",
+      "video": {"titre": "Multiplier et diviser les nombres rationnels", "url": "https://www.schoolmouv.fr/cours/additionner-soustraire-multiplier-et-diviser-les-nombres-rationnels/cours-video"},
+      "titre": "Exercice 4 (Cal.1 – Cal.4) · n° 5 et 6",
+      "enonce": "Calculer en simplifiant au maximum.",
+      "aide": "Au tableau, la prof a corrigé le n° 4 :<br>L = −24 × −15/18<br>L = (−24 × (−15))/(1 × 18) = (24 × 15)/18<br>L = (6 × 4 × 3 × 5)/(6 × 3)<br>L = 20",
+      "questions": [
+       {"q": "5. M = 36/99 × 22", "cases": ["M ="]},
+       {"q": "6. N = −52/10 × 50/−78", "cases": ["N ="]}
+      ]
+     },
+     {
+      "id": "m31",
+      "video": {"titre": "Prendre une fraction d'un nombre", "url": "https://www.schoolmouv.fr/cours/prendre-une-fraction-d-un-nombre/cours-video"},
+      "titre": "Exercice 31 · n° 2, 3 et 4",
+      "enonce": "Calculer les proportions suivantes.",
+      "aide": "Au tableau, la prof a fait le n° 1 (le tiers de 270 g) :<br>1/3 × 270 = 270/3 = (27 × 10)/3 = (3 × 9 × 10)/3 = 9 × 10 = 90<br>Le tiers de 270 g est 90 g.",
+      "questions": [
+       {"q": "2. Le quart de 2/5.", "cases": ["Mon calcul", "Ma réponse"]},
+       {"q": "3. Les cinq sixièmes de 9/8.", "cases": ["Mon calcul", "Ma réponse"]},
+       {"q": "4. Les 3/7 du double d'un tiers.", "cases": ["Mon calcul", "Ma réponse"]}
+      ]
+     }
+    ]
+   },
+   "Français": {
+    "sujet": "Conjugaison + dictée"
+   },
+   "Histoire-géo-EMC": {
+    "sujet": "Correction du DM n° 1 d'histoire-géo, puis chapitre 3 · La Révolution française et l'Empire (suite)",
+    "videos": [
+     {"titre": "Napoléon, de la Révolution à l'Empire : 1799-1815", "url": "https://www.schoolmouv.fr/cours/napoleon-de-la-revolution-a-l-empire-1799-1815/cours-video"}
+    ]
+   },
+   "Physique-chimie": {
+    "sujet": "Chapitre 5 · Introduction à la masse volumique · correction des exercices 21, 23 (la couronne du roi Hiéron) et 24 (un sirop bien sucré)",
+    "videos": [{"titre": "La masse volumique", "url": "https://www.schoolmouv.fr/cours/la-masse-volumique/cours-video"}],
+    "exos": [
+     {
+      "id": "pc29",
+      "video": {"titre": "La masse volumique", "url": "https://www.schoolmouv.fr/cours/la-masse-volumique/cours-video"},
+      "titre": "Exercice 29 · Dorure à la feuille (pour le mardi 8 décembre)",
+      "enonce": "La technique de dorure « à la feuille » permet de décorer de nombreux objets (cadres, statues, toitures, etc.).<br>On utilise pour cela des feuilles d'or carrées d'une très faible épaisseur. Considérons une feuille d'or carrée de côté a = 85 mm et d'épaisseur e = 0,2 µm (1 µm = 0,001 mm).<br>La masse volumique de l'or est ρ<sub>or</sub> = 19,3 g/cm³.",
+      "aide": "Au tableau, la prof a dessiné la feuille d'or comme un pavé (côté a, côté a, épaisseur e) et a calculé V = côté × côté × épaisseur, en mm³.<br>Formule du cours : m = ρ × V",
+      "questions": [
+       {"q": "1. Calcule le volume de cette feuille d'or en mm³.", "cases": ["Mon calcul", "Ma réponse"]},
+       {"q": "2. Pour dorer le dôme de l'église des Invalides à Paris, il a fallu 800 cm³ d'or. Quelle masse cela représente-t-il ?", "cases": ["Mon calcul", "Ma réponse"]},
+       {"q": "3. Combien de feuilles d'or cela représente-t-il ?", "cases": ["Mon calcul", "Ma réponse"]}
+      ]
+     }
+    ]
+   }
+  }
  }
 };
-
 /* Notes de Margaux affichées en haut de l'accueil (retirer la ligne quand c'est fini) */
 const NOTES = [
  "Avancer sur le DM de SVT"
