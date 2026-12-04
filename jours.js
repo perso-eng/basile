@@ -397,6 +397,44 @@ const JOURS = {
     ]
    }
   }
+ },
+ "2026-12-03": {
+  "etat": "ok",
+  "matieres": {
+   "Histoire-géo-EMC": {
+    "sujet": "Chapitre 3 · La Révolution française et l'Empire : schéma de révision, puis le Consulat et l'Empire (Napoléon) et la France qui domine l'Europe",
+    "videos": [
+     {"titre": "Napoléon, de la Révolution à l'Empire : 1799-1815", "url": "https://www.schoolmouv.fr/cours/napoleon-de-la-revolution-a-l-empire-1799-1815/cours-video"}
+    ]
+   },
+   "Maths": {
+    "sujet": "Chapitre 3 · Multiplier deux fractions en simplifiant au maximum (correction des exercices 28 et 3) · prendre une fraction d'une quantité (une fraction d'une fraction)",
+    "videos": [
+     {"titre": "Multiplier et diviser les nombres rationnels", "url": "https://www.schoolmouv.fr/cours/additionner-soustraire-multiplier-et-diviser-les-nombres-rationnels/cours-video"},
+     {"titre": "Prendre une fraction d'un nombre", "url": "https://www.schoolmouv.fr/cours/prendre-une-fraction-d-un-nombre/cours-video"}
+    ],
+    "exos": [
+     {
+      "id": "m4c",
+      "video": {"titre": "Multiplier et diviser les nombres rationnels", "url": "https://www.schoolmouv.fr/cours/additionner-soustraire-multiplier-et-diviser-les-nombres-rationnels/cours-video"},
+      "titre": "Exercice 4 (Cal.1 – Cal.4) · n° 2, 3 et 4",
+      "enonce": "Calculer en simplifiant au maximum.",
+      "aide": "Au tableau, la prof a fait le n° 1 :<br>I = 40/12 × 18/45<br>I = (4 × 10 × 9 × 2)/(3 × 4 × 9 × 5)<br>I = (2 × 5 × 2)/(3 × 5)<br>I = 4/3",
+      "questions": [
+       {"q": "2. J = −28/15 × 25/63", "cases": ["J ="]},
+       {"q": "3. K = −81/56 × 49/−36", "cases": ["K ="]},
+       {"q": "4. L = −24 × −15/18", "cases": ["L ="]}
+      ]
+     }
+    ]
+   },
+   "Français": {
+    "sujet": "Chapitre 4 · Le Cid entre amour, honneur et devoir ? · Texte 2 « Le dilemme cornélien » (acte I, scène 5 : Don Diègue, Don Rodrigue)",
+    "videos": [
+     {"titre": "La tragi-comédie au XVIIe siècle : Le Cid, Corneille", "url": "https://www.schoolmouv.fr/cours/la-tragi-comedie-au-xviie-siecle-le-cid-corneille/cours-video"}
+    ]
+   }
+  }
  }
 };
 
