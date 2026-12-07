@@ -502,6 +502,32 @@ const JOURS = {
     ]
    }
   }
+ },
+ "2026-12-07": {
+  "etat": "ok",
+  "matieres": {
+   "Espagnol": {
+    "sujet": "Unidad 3 · A lo cubano · Paso 1 « Rutinas » (suite) : le courriel de Luis (livre p. 66-67)"
+   },
+   "Français": {
+    "sujet": "Conjugaison · le présent de l'indicatif (formation et valeurs) + dictée « Le choix de Rodrigue »",
+    "videos": [
+     {"titre": "La valeur des temps", "url": "https://www.schoolmouv.fr/cours/la-valeur-des-temps-/cours-video"}
+    ]
+   },
+   "Anglais": {
+    "sujet": "Chapitre 3 · The Food Truck Project : « Observe and listen » (la Food Map de New York) + present perfect ou past simple (how long, since, for · ever, never, already · ago, last)",
+    "videos": [
+     {"titre": "Le present perfect", "url": "https://www.schoolmouv.fr/cours/present-perfect-anglais/cours-video"}
+    ]
+   },
+   "SVT": {
+    "sujet": "Chapitre 5 · Qu'est-ce qu'une espèce ? (activité 1 : le caryotype du zèbre de Grévy, livre p. 90)",
+    "videos": [
+     {"titre": "La diversité des individus au sein d'une espèce", "url": "https://www.schoolmouv.fr/cours/la-diversite-des-individus-au-sein-d-une-espece-et-la-localisation-de-l-information-genetique/cours-video"}
+    ]
+   }
+  }
  }
 };
 /* Notes de Margaux affichées en haut de l'accueil (retirer la ligne quand c'est fini) */
