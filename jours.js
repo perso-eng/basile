@@ -503,6 +503,52 @@ const JOURS = {
    }
   }
  },
+ "2026-12-08": {
+  "etat": "ok",
+  "matieres": {
+   "Français": {
+    "sujet": "Chapitre 4 · Le Cid entre amour, honneur et devoir ? (Pierre Corneille, 1637)"
+   },
+   "Physique-chimie": {
+    "sujet": "Correction de l'exercice 29 (dorure à la feuille) · nouveau chapitre 6 · Repérage de mouvement et mesure de vitesse : activité 1, la relativité du mouvement (Cécile et Julien dans l'ascenseur)",
+    "videos": [{"titre": "Les mouvements", "url": "https://www.schoolmouv.fr/cours/les-mouvements/cours-video"}]
+   },
+   "Espagnol": {
+    "sujet": "Unidad 3 · A lo cubano : correction (Luis suele levantarse temprano…) + « Buscando a Carla » (livre p. 71)"
+   },
+   "Maths": {
+    "sujet": "Chapitre 3 · Division de nombres rationnels : A. l'inverse d'un nombre (opposé ≠ inverse) + correction de l'exercice 31",
+    "videos": [{"titre": "Multiplier et diviser les nombres rationnels", "url": "https://www.schoolmouv.fr/cours/additionner-soustraire-multiplier-et-diviser-les-nombres-rationnels/cours-video"}],
+    "exos": [
+     {
+      "id": "m7d",
+      "video": {"titre": "Multiplier et diviser les nombres rationnels", "url": "https://www.schoolmouv.fr/cours/additionner-soustraire-multiplier-et-diviser-les-nombres-rationnels/cours-video"},
+      "titre": "Exercice 7 (Mod.1 – Cal.4)",
+      "enonce": "Dans une classe de troisième, les deux tiers des élèves font de l'allemand. Parmi eux, les 3/5 vont participer à un voyage à Berlin.",
+      "aide": "Formule du cours : calculer une fraction d'une autre fraction revient à multiplier ces deux fractions entre elles.<br>Le mot « de » indique une multiplication.",
+      "questions": [
+       {"q": "1. Calculer la proportion des élèves qui font allemand et qui vont aller à Berlin.", "cases": ["Mon calcul", "Ma réponse"]},
+       {"q": "2. Sachant qu'il y a 30 élèves dans cette classe, calculer combien d'élèves germaniques vont aller à Berlin.", "cases": ["Mon calcul", "Ma réponse"]}
+      ]
+     },
+     {
+      "id": "m60",
+      "video": {"titre": "Multiplier et diviser les nombres rationnels", "url": "https://www.schoolmouv.fr/cours/additionner-soustraire-multiplier-et-diviser-les-nombres-rationnels/cours-video"},
+      "titre": "Exercice 60 (Com.1 – Cal.3)",
+      "enonce": "Recopier et compléter le tableau suivant.<br>Nombre x : 6/5 · ? · ? · −8/7 · ?<br>Opposé de x : ? · 7 · ? · ? · −8<br>Inverse de x : ? · ? · 9/10 · ? · ?",
+      "aide": "Au tableau, la prof a écrit :<br>L'opposé de 2 est −2 : 2 + (−2) = 0<br>L'inverse de 3/5 est 5/3 : 3/5 × 5/3 = 1<br>L'inverse de 4/(−5) est (−5)/4 = − 5/4",
+      "questions": [
+       {"q": "Colonne 1 (x = 6/5)", "cases": ["Opposé", "Inverse"]},
+       {"q": "Colonne 2 (opposé = 7)", "cases": ["x", "Inverse"]},
+       {"q": "Colonne 3 (inverse = 9/10)", "cases": ["x", "Opposé"]},
+       {"q": "Colonne 4 (x = −8/7)", "cases": ["Opposé", "Inverse"]},
+       {"q": "Colonne 5 (opposé = −8)", "cases": ["x", "Inverse"]}
+      ]
+     }
+    ]
+   }
+  }
+ },
  "2026-12-07": {
   "etat": "ok",
   "matieres": {
