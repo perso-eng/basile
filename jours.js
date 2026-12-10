@@ -503,6 +503,38 @@ const JOURS = {
    }
   }
  },
+ "2026-12-10": {
+  "etat": "ok",
+  "matieres": {
+   "Histoire-géo-EMC": {
+    "sujet": "Géographie · Chapitre 11 · Un monde de migrants (ouverture du chapitre)",
+    "videos": [{"titre": "Un monde de migrants", "url": "https://www.schoolmouv.fr/cours/un-monde-de-migrants/cours-video"}]
+   },
+   "Maths": {
+    "sujet": "Chapitre 3 · B. Diviser deux nombres en écriture fractionnaire (diviser, c'est multiplier par l'inverse) · exercices 38, 39 et 41 · puis TP n° 1 Scratch : la notion d'algorithme",
+    "videos": [
+     {"titre": "Multiplier et diviser les nombres rationnels", "url": "https://www.schoolmouv.fr/cours/additionner-soustraire-multiplier-et-diviser-les-nombres-rationnels/cours-video"},
+     {"titre": "Initiation à la pensée informatique", "url": "https://www.schoolmouv.fr/cours/pensee-informatique-sequences-instructions/cours-video"}
+    ],
+    "exos": [
+     {
+      "id": "m39",
+      "video": {"titre": "Multiplier et diviser les nombres rationnels", "url": "https://www.schoolmouv.fr/cours/additionner-soustraire-multiplier-et-diviser-les-nombres-rationnels/cours-video"},
+      "titre": "Exercice 39 (n° 3 et 4)",
+      "enonce": "Calculer en simplifiant si possible.<br>3. C = −11/6 ÷ 4/3<br>4. D = −1/4 ÷ 2/−7",
+      "aide": "Au tableau, la prof a écrit :<br>A = 7/5 ÷ 9/2 = 7/5 × 2/9 = (7×2)/(5×9) = 14/45<br>B = 4/7 ÷ (−5)/3 = 4/7 × 3/(−5) = (4×3)/(7×(−5)) = 12/(−35) = − 12/35",
+      "questions": [
+       {"q": "3. C = −11/6 ÷ 4/3", "cases": ["Mon calcul", "Ma réponse"]},
+       {"q": "4. D = −1/4 ÷ 2/−7", "cases": ["Mon calcul", "Ma réponse"]}
+      ]
+     }
+    ]
+   },
+   "Français": {
+    "sujet": "Grammaire · Rappel : les classes grammaticales (verbe, nom, adjectif, adverbe, déterminant, pronom, conjonction, préposition) · exercices 3 et 4 p. 273"
+   }
+  }
+ },
  "2026-12-08": {
   "etat": "ok",
   "matieres": {
