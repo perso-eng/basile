@@ -503,6 +503,43 @@ const JOURS = {
    }
   }
  },
+ "2026-12-11": {
+  "etat": "ok",
+  "matieres": {
+   "SVT": {
+    "sujet": "Chapitre 5 · Cellules reproductrices et fécondation : chaque cellule reproductrice a un seul exemplaire de chaque chromosome ; la fécondation rétablit les paires dans la cellule œuf · comment se forment les cellules reproductrices (activité C) · pas de cours de SVT le lundi 14 décembre",
+    "videos": [{"titre": "La transmission du patrimoine génétique", "url": "https://www.schoolmouv.fr/cours/la-transmission-du-patrimoine-genetique/cours-video"}]
+   },
+   "Maths": {
+    "sujet": "Chapitre 3 · Correction des exercices 39 (n° 3-4) et 41 · C. Enchaîner des opérations (priorités : parenthèses, puis multiplications et divisions de gauche à droite, puis additions et soustractions) · exercice 45",
+    "videos": [{"titre": "Multiplier et diviser les nombres rationnels", "url": "https://www.schoolmouv.fr/cours/additionner-soustraire-multiplier-et-diviser-les-nombres-rationnels/cours-video"}],
+    "exos": [
+     {
+      "id": "m45",
+      "video": {"titre": "Multiplier et diviser les nombres rationnels", "url": "https://www.schoolmouv.fr/cours/additionner-soustraire-multiplier-et-diviser-les-nombres-rationnels/cours-video"},
+      "titre": "Exercice 45 (n° 2 et 4)",
+      "enonce": "Calculer en simplifiant si possible.<br>2. R = 4/7 − 3/7 ÷ 8/3<br>4. T = 3/5 × 3/8 − 1/4 ÷ 5/7",
+      "aide": "Au tableau, la prof a écrit (n° 1) :<br>P = (14/3 − 3/9) × (−3)/4 = (14/3 − 1/3) × (−3)/4 = 13/3 × (−3)/4 = (13 × (−3))/(3 × 4) = − 13/4",
+      "questions": [
+       {"q": "2. R = 4/7 − 3/7 ÷ 8/3", "cases": ["Mon calcul", "Ma réponse"]},
+       {"q": "4. T = 3/5 × 3/8 − 1/4 ÷ 5/7", "cases": ["Mon calcul", "Ma réponse"]}
+      ]
+     }
+    ]
+   },
+   "Français": {
+    "sujet": "Chapitre 4 · Le Cid (Corneille) + grammaire : rappel des classes grammaticales"
+   },
+   "Histoire-géo-EMC": {
+    "sujet": "Géographie · Chapitre 11 · Un monde de migrants (suite)",
+    "videos": [{"titre": "Un monde de migrants", "url": "https://www.schoolmouv.fr/cours/un-monde-de-migrants/cours-video"}]
+   },
+   "Physique-chimie": {
+    "sujet": "Chapitre 6 · Activité 2 : calculer une vitesse (v = d / t) et passer des m/s aux km/h (× 3,6) et des km/h aux m/s (÷ 3,6) · pour mardi 15 décembre : 2 verres, eau, huile, 1 cuillère, 2-3 colorants (colorant alimentaire ou cartouches d'encre)",
+    "videos": [{"titre": "Les mouvements", "url": "https://www.schoolmouv.fr/cours/les-mouvements/cours-video"}]
+   }
+  }
+ },
  "2026-12-10": {
   "etat": "ok",
   "matieres": {
