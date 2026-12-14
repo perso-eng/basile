@@ -503,6 +503,29 @@ const JOURS = {
    }
   }
  },
+ "2026-12-14": {
+  "etat": "ok",
+  "matieres": {
+   "Espagnol": {
+    "sujet": "Unidad 3 · A lo cubano · Paso 2 « ¡Auténtica Cuba! » : le lecteur de tabaquería et les pregoneros habaneros (livre p. 70)"
+   },
+   "Français": {
+    "sujet": "Grammaire · les fonctions liées au nom : épithète, complément du nom, apposition",
+    "videos": [
+     {"titre": "Les fonctions grammaticales autour du nom", "url": "https://www.schoolmouv.fr/cours/les-fonctions-grammaticales-autour-du-nom/cours-video"}
+    ]
+   },
+   "Anglais": {
+    "sujet": "English Grammar Challenge (révision des temps : présent simple, présent en be + -ing, prétérit, present perfect) + Chapitre 3 · The Food Truck Project : « Let's get down to business! »",
+    "videos": [
+     {"titre": "Le present perfect", "url": "https://www.schoolmouv.fr/cours/present-perfect-anglais/cours-video"}
+    ]
+   },
+   "SVT": {
+    "sujet": "Cours de 14h pas encore en ligne à 15h : à compléter"
+   }
+  }
+ },
  "2026-12-11": {
   "etat": "ok",
   "matieres": {
