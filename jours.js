@@ -503,6 +503,25 @@ const JOURS = {
    }
   }
  },
+ "2026-12-15": {
+  "etat": "ok",
+  "matieres": {
+   "Français": {
+    "sujet": "Chapitre 4 · Le Cid · Texte et image 5 « Le dénouement » (Rodrigue devant Chimène et le roi, vers 1781 à 1808)",
+    "videos": [{"titre": "La tragi-comédie au XVIIe siècle : Le Cid (Corneille)", "url": "https://www.schoolmouv.fr/cours/la-tragi-comedie-au-xviie-siecle-le-cid-corneille/cours-video"}]
+   },
+   "Physique-chimie": {
+    "sujet": "Chapitre 6 · Calcul d'une vitesse moyenne v = d / t : correction de l'activité 4 (m/s et km/h, × 3,6 et ÷ 3,6) + bilan du chapitre + exercices corrigés en classe (porte-avion, dans un train, abysses, escargot)",
+    "videos": [{"titre": "Les mouvements", "url": "https://www.schoolmouv.fr/cours/les-mouvements/cours-video"}]
+   },
+   "Espagnol": {
+    "sujet": "Vocabulario de la Navidad (Nochebuena, Navidad, Nochevieja, Año Nuevo, día de Reyes…) + fiche de révisions grammaticales + livre p. 83 « Hinchas de toda la vida » : répondre à la question b"
+   },
+   "Maths": {
+    "sujet": "Cours de 12h pas encore en ligne à 15h : à compléter"
+   }
+  }
+ },
  "2026-12-14": {
   "etat": "ok",
   "matieres": {
