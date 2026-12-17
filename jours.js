@@ -503,6 +503,25 @@ const JOURS = {
    }
   }
  },
+ "2026-12-17": {
+  "etat": "ok",
+  "matieres": {
+   "Histoire-géo-EMC": {
+    "sujet": "Géographie · Chapitre 11 · Un monde de migrants (suite) : des migrants connectés, les transferts d'argent des migrants vers leur pays d'origine",
+    "videos": [{"titre": "Un monde de migrants", "url": "https://www.schoolmouv.fr/cours/un-monde-de-migrants/cours-video"}]
+   },
+   "Maths": {
+    "sujet": "10h · Chapitre 3 · Correction des exercices 45, 55 (l'addition au restaurant) et 78 (la forêt) · 12h · Nouveau chapitre 11 · Théorème de Thalès : rappels de proportionnalité (tableaux de proportionnalité, quatrième proportionnelle, exercice 5 : déterminer la valeur de x)",
+    "videos": [
+     {"titre": "Multiplier et diviser les nombres rationnels", "url": "https://www.schoolmouv.fr/cours/additionner-soustraire-multiplier-et-diviser-les-nombres-rationnels/cours-video"},
+     {"titre": "Le théorème de Thalès", "url": "https://www.schoolmouv.fr/cours/le-theoreme-de-thales/cours-video"}
+    ]
+   },
+   "Français": {
+    "sujet": "Grammaire · La concordance des temps · La cohérence du texte : reprises nominales et pronominales"
+   }
+  }
+ },
  "2026-12-15": {
   "etat": "ok",
   "matieres": {
