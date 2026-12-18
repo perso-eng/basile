@@ -503,6 +503,10 @@ const JOURS = {
    }
   }
  },
+ "2026-12-18": {
+  "etat": "attente",
+  "matieres": {}
+ },
  "2026-12-17": {
   "etat": "ok",
   "matieres": {
